@@ -1262,7 +1262,26 @@ html:not(.in-dash) #sfPop{display:none}
 .zt{font-weight:800;letter-spacing:.06em;color:var(--zc);font-size:.9rem}.zs{color:var(--muted);font-size:.85rem}
 .zr{font-family:var(--serif);font-size:2.4rem;font-weight:700;margin-top:6px;line-height:1.1}.zr small{font-family:var(--sans);font-size:1rem;color:var(--muted);margin-left:3px}.zr2{color:#d9dde1;font-weight:600;margin-top:2px}
 @media(max-width:720px){.zones{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.lyd,.lyw{animation:none}.lyd{opacity:.5}}
+.pw{animation:pw var(--d) ease-in-out infinite alternate}@keyframes pw{to{transform:translate(var(--dx),var(--dy))}}
+#svy{position:fixed;inset:0;z-index:140;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.72)}#svy.show{display:grid}html.in-dash #svy{display:none!important}
+.svc{position:relative;width:min(480px,100%);padding:44px 26px 26px;border-radius:22px;background:linear-gradient(160deg,#2a1014,#14161a);border:2px solid #ff7b88;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 8px rgba(255,90,106,.15);text-align:center;animation:svin .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes svin{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+.svc .ic{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,#c4283a,#7a0f1c);border:3px solid #ff9aa4;display:grid;place-items:center;font-size:2rem;animation:ticob 1.8s ease-in-out infinite}
+.svc h3{font-size:1.35rem;padding:0;margin-bottom:10px}.svc p{color:#d9dde1;margin-bottom:18px}
+.svc .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.svc a.btn{text-decoration:none;display:inline-block}
+.svx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.lyd,.lyw,.pw,.svc .ic{animation:none}.lyd{opacity:.5}}
+#evC{width:100%;aspect-ratio:640/300;display:block;border-radius:12px;background:#0f1318}
+.evtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.evtabs button{flex:1 1 0;min-width:110px;padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#d9dde1;font-weight:700;font-size:.88rem;cursor:pointer}
+.evtabs button.on{background:var(--maroon);border-color:#ff7b88;color:#fff}
+.evdesc{min-height:3.2em;margin:10px 0 0;color:#e6e9ec;font-size:1.02rem}.evbtns{display:flex;gap:10px;margin:8px 0 4px}
+.evsl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.evsl .slider{margin:8px 0}
+.evpre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.evpre span{font-weight:700;color:var(--muted)}
+.evbars{margin-top:12px}.evbars>div{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:.85rem;color:#cfd4d9}.evbars span{width:200px;flex:none}
+.evbars i{display:block;height:14px;border-radius:7px;transition:width .35s}.b1{width:100%;background:linear-gradient(90deg,#ff9a3c,#ff5a6a)}.b2{background:linear-gradient(90deg,#4aa3e8,#7fdcff)}
+.evbadge{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700}.evbadge.on{background:var(--ok-bg);color:var(--ok)}.evbadge.off{background:var(--bad-bg);color:var(--bad)}
+.evside{display:grid;gap:14px}.evq{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:820px){.evsl{grid-template-columns:1fr}.evbars span{width:130px}}
 </style>
 <script>document.documentElement.classList.add("safety-lock");window.__safetyLock=true;</script>
 </head>
@@ -1360,6 +1379,7 @@ html:not(.in-dash) #sfPop{display:none}
   <button class="mbell" id="mbell" type="button" hidden>🔔 Notify me</button>
 </div>
 <div id="sfPop" role="alertdialog" aria-labelledby="sfPopT"><div class="ex" aria-hidden="true">!</div><div><b id="sfPopT">Important: Safety Precautions</b><p>Before using the misting area, please read the Do’s and Don’ts. It only takes about a minute.</p><div class="row"><button class="btn sm" data-gosafety type="button">View now</button><button class="btn sm ghost" id="sfPopX" type="button">Later</button></div></div></div>
+<div id="svy" role="dialog" aria-modal="true" aria-labelledby="svyT"><div class="svc"><button class="svx" id="svyX" type="button" aria-label="Close">×</button><div class="ic" aria-hidden="true">📋</div><h3 id="svyT">Waiting Shed Utilization and Heat Index Awareness Survey</h3><p>Help our PUP ITECH research! Tell us how you use the waiting shed and what you know about the heat index. It only takes a few minutes.</p><div class="row"><a class="btn big" id="svyGo" href="https://forms.gle/8vzumnzxjR8TpDA69" target="_blank" rel="noopener">Answer the survey →</a><button class="btn ghost" id="svyLater" type="button">Maybe later</button></div></div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="misty" data-mood="hello">
   <button class="mx" id="mx" type="button" aria-label="Hide Misty">×</button>
@@ -1557,14 +1577,14 @@ html:not(.in-dash) #sfPop{display:none}
 <polygon points="330,60 330,500 90,500" fill="rgba(74,163,232,.3)" stroke="#4aa3e8" stroke-width="2"/>
 <line x1="90" y1="500" x2="330" y2="60" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
 <rect x="90" y="60" width="240" height="440" fill="none" stroke="#e9edf0" stroke-width="3"/>
-<g font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" text-anchor="middle"><text x="168" y="104" fill="#ff9aa4" font-size="14">NON-MISTING ZONE</text><text x="250" y="466" fill="#9ed0ff" font-size="14">MISTING ZONE</text></g>
+<rect x="76" y="510" width="270" height="20" rx="10" fill="rgba(255,255,255,.06)"/><circle cx="40" cy="307" r="22" fill="#000" opacity=".25"/><circle cx="34" cy="300" r="22" fill="#2f7a52"/><circle cx="27" cy="293" r="12" fill="#3f9a68"/><circle cx="40" cy="304" r="9" fill="#37895b"/><circle cx="44" cy="438" r="26" fill="#000" opacity=".25"/><circle cx="38" cy="430" r="26" fill="#2f7a52"/><circle cx="30" cy="422" r="14" fill="#3f9a68"/><circle cx="44" cy="435" r="10" fill="#37895b"/><circle cx="408" cy="117" r="24" fill="#000" opacity=".25"/><circle cx="402" cy="110" r="24" fill="#2f7a52"/><circle cx="395" cy="103" r="13" fill="#3f9a68"/><circle cx="408" cy="115" r="10" fill="#37895b"/><circle cx="412" cy="486" r="26" fill="#000" opacity=".25"/><circle cx="406" cy="478" r="26" fill="#2f7a52"/><circle cx="398" cy="470" r="14" fill="#3f9a68"/><circle cx="412" cy="483" r="10" fill="#37895b"/><circle cx="66" cy="528" r="14" fill="#000" opacity=".25"/><circle cx="62" cy="524" r="14" fill="#2f7a52"/><circle cx="58" cy="520" r="8" fill="#3f9a68"/><circle cx="66" cy="527" r="6" fill="#37895b"/><circle cx="396" cy="34" r="14" fill="#000" opacity=".25"/><circle cx="392" cy="30" r="14" fill="#2f7a52"/><circle cx="388" cy="26" r="8" fill="#3f9a68"/><circle cx="396" cy="33" r="6" fill="#37895b"/><g class="pw" style="--dx:200px;--dy:0px;--d:9s"><g transform="rotate(90 118 520)"><ellipse cx="118" cy="520" rx="9" ry="5.5" fill="#b0192a"/><circle cx="118" cy="520" r="4.6" fill="#d9a77b"/></g></g><g class="pw" style="--dx:0px;--dy:200px;--d:10s"><g transform="rotate(0 118 120)"><ellipse cx="118" cy="120" rx="9" ry="5.5" fill="#3a6ea5"/><circle cx="118" cy="120" r="4.6" fill="#c68c63"/></g></g><g class="pw" style="--dx:0px;--dy:120px;--d:8s"><g transform="rotate(0 300 200)"><ellipse cx="300" cy="200" rx="9" ry="5.5" fill="#c98a2b"/><circle cx="300" cy="200" r="4.6" fill="#b9825a"/></g></g><g class="pw" style="--dx:0px;--dy:115px;--d:11s"><g transform="rotate(0 64 215)"><ellipse cx="64" cy="215" rx="9" ry="5.5" fill="#4aa3e8"/><circle cx="64" cy="215" r="4.6" fill="#e0b48a"/></g></g><g class="pw" style="--dx:40px;--dy:-10px;--d:7s"><g transform="rotate(90 250 430)"><ellipse cx="250" cy="430" rx="9" ry="5.5" fill="#4a8f6b"/><circle cx="250" cy="430" r="4.6" fill="#e0b48a"/></g></g><g font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" text-anchor="middle"><text x="168" y="104" fill="#ff9aa4" font-size="14">NON-MISTING ZONE</text><text x="250" y="466" fill="#9ed0ff" font-size="14">MISTING ZONE</text></g>
 <circle class="lyd" cx="330" cy="81.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="81.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="81.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="123.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="123.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="123.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="166.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.70s"/><circle class="lyd" cx="330" cy="166.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.50s"/><circle cx="330" cy="166.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="208.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:1.05s"/><circle class="lyd" cx="330" cy="208.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.85s"/><circle cx="330" cy="208.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="251.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="251.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="251.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="293.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="293.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="293.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="336.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.70s"/><circle class="lyd" cx="330" cy="336.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.50s"/><circle cx="330" cy="336.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="378.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:1.05s"/><circle class="lyd" cx="330" cy="378.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.85s"/><circle cx="330" cy="378.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="421.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="421.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="421.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="463.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="463.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="463.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="323.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.70s"/><circle class="lyd" cx="323.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.50s"/><circle cx="323.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="281.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:1.05s"/><circle class="lyd" cx="281.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.85s"/><circle cx="281.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="238.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.00s"/><circle class="lyd" cx="238.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:0.80s"/><circle cx="238.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="196.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.35s"/><circle class="lyd" cx="196.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.15s"/><circle cx="196.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="153.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.70s"/><circle class="lyd" cx="153.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.50s"/><circle cx="153.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="111.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:1.05s"/><circle class="lyd" cx="111.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.85s"/><circle cx="111.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/>
 <g font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
-<circle cx="150" cy="190" r="13" fill="#ff5a6a" stroke="#fff" stroke-width="2"/><text x="150" y="195" fill="#fff">S1</text>
+<circle cx="170" cy="207" r="13" fill="#ff5a6a" stroke="#fff" stroke-width="2"/><text x="170" y="212" fill="#fff">S1</text>
 <circle cx="210" cy="280" r="13" fill="#9aa2aa" stroke="#fff" stroke-width="2"/><text x="210" y="285" fill="#fff">S2</text>
-<circle cx="288" cy="400" r="13" fill="#4aa3e8" stroke="#fff" stroke-width="2"/><text x="288" y="405" fill="#fff">S3</text></g>
+<circle cx="250" cy="353" r="13" fill="#4aa3e8" stroke="#fff" stroke-width="2"/><text x="250" y="358" fill="#fff">S3</text></g>
 <path class="lyw" d="M352 230L408 196" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path class="lyw" d="M352 290L408 256" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path class="lyw" d="M352 350L408 316" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><text x="372" y="410" fill="#c9b0ff" font-size="13" font-weight="800" font-family="Source Sans 3,Segoe UI,sans-serif" text-anchor="middle">WIND</text><text x="372" y="426" fill="#c9b0ff" font-size="12" font-family="Source Sans 3,Segoe UI,sans-serif" text-anchor="middle">E → NE</text>
-<g transform="translate(50 84)" font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" font-size="13" fill="#e9edf0" text-anchor="middle"><circle r="26" fill="rgba(0,0,0,.4)" stroke="#8a929a"/><path d="M0 -22L5 0L0 22L-5 0Z" fill="#8a929a"/><path d="M0 -22L5 0L-5 0Z" fill="#ff5a6a"/><text y="-32" fill="#ff9aa4">N</text><text x="38" y="5">E</text><text y="46">S</text><text x="-38" y="5">W</text><path d="M14 -14L24 -24" stroke="#c9b0ff" stroke-width="3"/><text x="34" y="-26" fill="#c9b0ff" font-size="12">NE</text></g>
+<g transform="translate(40 140) scale(.82)" font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" font-size="13" fill="#e9edf0" text-anchor="middle"><circle r="26" fill="rgba(0,0,0,.4)" stroke="#8a929a"/><path d="M0 -22L5 0L0 22L-5 0Z" fill="#8a929a"/><path d="M0 -22L5 0L-5 0Z" fill="#ff5a6a"/><text y="-32" fill="#ff9aa4">N</text><text x="38" y="5">E</text><text y="46">S</text><text x="-38" y="5">W</text><path d="M14 -14L24 -24" stroke="#c9b0ff" stroke-width="3"/><text x="34" y="-26" fill="#c9b0ff" font-size="12">NE</text></g>
 <text x="210" y="538" text-anchor="middle" fill="#a6aeb6" font-size="12" font-family="Source Sans 3,Segoe UI,sans-serif">Conceptual top view · not to scale</text></svg></div></div>
       <div class="rv legend">
         <div class="lg"><i style="background:#ff5a6a"></i><div><b>Non-misting zone (upper left)</b><span>No nozzles here. Wind may still carry a little mist across.</span></div></div>
@@ -1582,38 +1602,41 @@ html:not(.in-dash) #sfPop{display:none}
   <div class="wrap">
     <div class="eyebrow rv">The science</div>
     <h2 class="t rv" style="max-width:none">HOW DOES EVAPORATIVE COOLING WORK?</h2>
-    <p class="lead rv">When water turns into vapor, it takes heat from the air around it. That is why fine mist can make nearby air cooler, when the conditions are right.</p>
+    <p class="lead rv">When water turns into vapor, it takes heat from the air around it. That is why fine mist can make nearby air cooler, when the conditions are right. Play with the demo below.</p>
     <div class="two-col evw">
       <div class="card rv"><div class="body">
-        <svg id="evSvg" viewBox="0 0 520 270" role="img" aria-label="A water droplet leaves a nozzle, absorbs heat from the air, shrinks as it evaporates, and turns into water vapor.">
-          <defs><linearGradient id="evc" x1="0" x2="1"><stop offset="0" stop-color="#4aa3e8" stop-opacity="0"/><stop offset="1" stop-color="#4aa3e8" stop-opacity=".55"/></linearGradient></defs>
-          <rect x="10" y="60" width="500" height="150" rx="14" fill="rgba(255,255,255,.04)"/>
-          <rect id="evCool" x="260" y="60" width="250" height="150" rx="14" fill="url(#evc)" opacity="0"/>
-          <rect x="14" y="116" width="34" height="28" rx="6" fill="#8a929a"/><circle cx="52" cy="130" r="6" fill="#f1bd5a"/>
-          <g id="evVap" fill="#dfeaf3"><circle r="9"/><circle r="7"/><circle r="10"/><circle r="6"/><circle r="8"/></g>
-          <g id="evHeat" stroke="#ff7b88" stroke-width="3" stroke-linecap="round" fill="#ff7b88"><path d="M-40 -34L-20 -17"/><path d="M40 -34L20 -17"/><path d="M-40 34L-20 17"/><path d="M40 34L20 17"/></g>
-          <circle id="evDrop" r="14" cy="130" fill="#6bb8ee" stroke="#cfeaff" stroke-width="2"/>
-          <g font-family="Source Sans 3,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#e9edf0">
-            <text x="70" y="38">Fine water droplets</text><path d="M120 44L140 112" stroke="#6b727a" stroke-dasharray="3 3"/>
-            <text x="230" y="38" fill="#ff9aa4">Heat energy absorbed</text>
-            <text x="150" y="238" fill="#bfe6ff">Evaporation</text>
-            <text x="390" y="38" fill="#dfeaf3">Water vapor</text>
-            <text x="330" y="238" fill="#9ed0ff">Cooling effect</text></g>
-        </svg>
-        <div class="slider"><label for="evRh">Air humidity <output id="evRho">50 %</output></label><input id="evRh" class="hum" type="range" min="30" max="100" step="1" value="50"></div>
-        <p class="hnote" id="evMsg" aria-live="polite"></p>
+        <canvas id="evC" role="img" aria-label="Animation: fine water droplets leave a nozzle, absorb heat from the air, shrink as they evaporate, and become water vapor, leaving cooler air."></canvas>
+        <div class="evtabs" role="group" aria-label="Choose a step"><button type="button" data-s="0" class="on">1 · Release</button><button type="button" data-s="1">2 · Heat absorbed</button><button type="button" data-s="2">3 · Evaporation</button><button type="button" data-s="3">4 · Cooler air</button></div>
+        <p class="evdesc" id="evDesc" aria-live="polite"></p>
+        <div class="evbtns"><button class="btn sm ghost" id="evAuto" type="button">⏸ Pause tour</button><button class="btn sm" id="evBurst" type="button">💧 Spray!</button></div>
+        <div class="evsl">
+          <div class="slider"><label for="evT">Air temperature <output id="evTo">34 °C</output></label><input id="evT" class="heat" type="range" min="24" max="40" step="1" value="34"></div>
+          <div class="slider"><label for="evRh">Air humidity <output id="evRho">50 %</output></label><input id="evRh" class="hum" type="range" min="30" max="100" step="1" value="50"></div>
+          <div class="slider"><label for="evW">Wind speed <output id="evWo">1 m/s</output></label><input id="evW" class="wind" type="range" min="0" max="8" step="1" value="1"></div>
+        </div>
+        <div class="evpre"><span>Try:</span><button type="button" class="btn sm ghost" data-p="36,40,1">☀️ Hot and dry</button><button type="button" class="btn sm ghost" data-p="32,90,1">🌧️ Humid day</button><button type="button" class="btn sm ghost" data-p="34,55,7">💨 Windy</button></div>
+        <div class="evbars" aria-live="polite">
+          <div><span>Air without mist</span><i class="b1"></i></div>
+          <div><span>Air near the mist (illustrative)</span><i class="b2" id="evB2"></i></div>
+          <p class="hnote" id="evL" style="margin:6px 0 0"></p>
+        </div>
+        <div class="evbadge" id="evBadge"></div>
       </div></div>
-      <ol class="evsteps rv">
-        <li>The pump pushes water through high-pressure tubing.</li>
-        <li>Water leaves through very small nozzles.</li>
-        <li>The nozzles make very fine droplets.</li>
-        <li>The droplets meet the surrounding air.</li>
-        <li>Some droplets evaporate. They absorb heat energy from the air.</li>
-        <li>Losing heat can lower the air temperature under suitable conditions.</li>
-        <li>The cooler air may feel more comfortable in the misting area.</li>
-      </ol>
+      <div class="evside rv">
+        <div class="card"><div class="body"><b>🏊 Like leaving a swimming pool</b><p class="hnote" style="margin:6px 0 0;font-size:.95rem;color:#d9dde1">Wet skin feels cold because the water on it evaporates and takes heat from your body. The mist works the same way, but on the air.</p></div></div>
+        <ol class="evsteps">
+          <li>The pump pushes water through high-pressure tubing.</li>
+          <li>Water leaves through very small nozzles.</li>
+          <li>The nozzles make very fine droplets.</li>
+          <li>The droplets meet the surrounding air.</li>
+          <li>Some droplets evaporate and absorb heat energy from the air.</li>
+          <li>Losing heat can lower the air temperature under suitable conditions.</li>
+          <li>The cooler air may feel more comfortable in the misting area.</li>
+        </ol>
+        <div class="card"><div class="body"><b>🧠 Quick question</b><p class="hnote" style="margin:6px 0 10px;font-size:.95rem;color:#d9dde1">Which day will the mist cool the air better?</p><div class="evq"><button type="button" class="btn sm ghost" data-a="dry">Dry day (40% humidity)</button><button type="button" class="btn sm ghost" data-a="humid">Humid day (90% humidity)</button></div><p class="hnote" id="evQ" style="margin:8px 0 0" aria-live="polite"></p></div></div>
+      </div>
     </div>
-    <p class="hnote rv">Not every droplet evaporates instantly, and misting does not always lower the temperature. High humidity limits evaporation, and wind changes where the mist goes. Try the humidity slider.</p>
+    <p class="hnote rv">Not every droplet evaporates instantly, and misting does not always lower the temperature. High humidity limits evaporation, and wind changes where the mist goes.</p>
   </div>
 </section>
 <section class="sec vid" id="sec-video">
@@ -2514,7 +2537,7 @@ const inDashMode = () => rootEl.classList.contains("in-dash");
 /* the site has two screens: the introduction and the dashboard. The dashboard only opens from the Enter button (or a direct dashboard link). */
 function setMode(dash, tab){
   rootEl.classList.toggle("in-dash", dash);
-  if(!dash) mistyReplace();
+  if(!dash){ mistyReplace(); surveyMaybe(); }
   window.scrollTo({top:0,left:0,behavior:"instant"});
   if(dash){ show(tab||"home"); updTabs(); nudgeTabs(); sfPopMaybe(); }
   onScroll();
@@ -2644,6 +2667,13 @@ if(sfDone()){ const bn=document.getElementById("sfBan"); if(bn) bn.remove(); }
 else { const sb=$('nav.tabs button[data-view="safety"]'); if(sb) sb.insertAdjacentHTML("beforeend",'<span class="sfbang" aria-hidden="true" title="Important">!</span>'); }
 function sfPopMaybe(){ const p=document.getElementById("sfPop"); if(!p||sfDone()) return;
   setTimeout(()=>{ if(inDashMode() && !sfDone() && !$("#view-safety").classList.contains("active")){ p.classList.add("show"); sfx("ding"); setTimeout(()=>p.classList.remove("show"),14000); } },1400); }
+let svyLast=0;
+function surveyMaybe(){ let a=false; try{ a=localStorage.getItem("pupSurveyDone")==="1"; }catch(e){} if(a||Date.now()-svyLast<120000) return;
+  setTimeout(()=>{ if(inDashMode()) return; svyLast=Date.now(); $("#svy").classList.add("show"); sfx("ding"); $("#svyGo").focus(); },1500); }
+const svyClose=()=>$("#svy").classList.remove("show");
+$("#svyX").addEventListener("click",svyClose); $("#svyLater").addEventListener("click",svyClose);
+$("#svyGo").addEventListener("click",()=>{ try{ localStorage.setItem("pupSurveyDone","1"); }catch(e){} svyClose(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") svyClose(); });
 $$("[data-gosafety]").forEach(b=>b.addEventListener("click",()=>{ $("#sfPop").classList.remove("show"); show("safety"); }));
 $("#sfPopX").addEventListener("click",()=>$("#sfPop").classList.remove("show"));
 $$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view==="safety") $("#sfPop").classList.remove("show"); }));
@@ -3972,7 +4002,7 @@ function bootRun(){
 }
 {const bb=$("#boot"); if(bb) bb.remove();}
 window.__sfx=sfx;
-document.addEventListener("safety-done",()=>{ if(window.__pendHit){ rootEl.classList.add("in-dash"); show(window.__pendHit); updTabs(); sfPopMaybe(); } bootOn=false; bootQ.splice(0).forEach(markIn); window.scrollTo(0,0); mistyCur=""; mistyUpdate(); onScroll(); });
+document.addEventListener("safety-done",()=>{ if(window.__pendHit){ rootEl.classList.add("in-dash"); show(window.__pendHit); updTabs(); sfPopMaybe(); } else surveyMaybe(); bootOn=false; bootQ.splice(0).forEach(markIn); window.scrollTo(0,0); mistyCur=""; mistyUpdate(); onScroll(); });
 /* Misty keeps peeking out of a random side of the author's box (normal colours, full body shape outside the edge) and reacts */
 function cloneMisty(tag){
   const c=mchar.querySelector("svg").cloneNode(true), map={};
@@ -4037,20 +4067,51 @@ if("ResizeObserver" in window && $("#route")) new ResizeObserver(()=>{ routeBuil
 </script>
 <script>
 (function(){
-const $=s=>document.querySelector(s), svg=$("#evSvg"); if(!svg) return;
-const drop=$("#evDrop"), heat=$("#evHeat"), cool=$("#evCool"), vap=[...document.querySelectorAll("#evVap circle")], rh=$("#evRh"), msg=$("#evMsg"), out=$("#evRho");
-const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; let on=true;
-function ev(){ return .15+.85*(100-(+rh.value))/70; }
-function words(){ const e=ev(); out.textContent=rh.value+" %"; msg.textContent= e>.7?"Dry air: the droplet evaporates quickly and absorbs a lot of heat, so the cooling effect can be strong.": e>.4?"Moderate humidity: the droplet evaporates partly, so the cooling effect is moderate.":"Humid air: very little water can evaporate, so the cooling effect is weak. Droplets may stay as water."; }
-function draw(t){ const e=ev(), x=70+t*390, r=Math.max(1,14*(1-e*t*.95)), a=t<.04?0:1;
-  drop.setAttribute("cx",x); drop.setAttribute("cy",130+Math.sin(t*7)*7); drop.setAttribute("r",r); drop.setAttribute("opacity",t>.97?0:1);
-  heat.setAttribute("transform","translate("+x+" "+(130+Math.sin(t*7)*7)+") scale("+(1+.15*Math.sin(t*30))+")"); heat.setAttribute("opacity",(a*e*.95).toFixed(2));
-  cool.setAttribute("opacity",(e*.5*Math.min(1,t*1.6)).toFixed(2));
-  vap.forEach((c,i)=>{ const s=Math.max(0,(t-.45-i*.04)*2.2); c.setAttribute("cx",x-10+i*18); c.setAttribute("cy",100+(i%3)*30-s*20); c.setAttribute("opacity",Math.min(.55,s*e*.9).toFixed(2)); c.setAttribute("transform","scale(1)"); }); }
-words(); rh.addEventListener("input",()=>{ words(); if(rm) draw(.6); });
-if(rm){ draw(.6); return; }
-if("IntersectionObserver" in window) new IntersectionObserver(es=>es.forEach(x=>on=x.isIntersecting),{threshold:.1}).observe(svg);
-let t0=performance.now(); (function f(n){ if(on) draw(((n-t0)%4200)/4200); requestAnimationFrame(f); })(t0);
+const $=s=>document.querySelector(s), cv=$("#evC"); if(!cv) return;
+const ctx=cv.getContext("2d"), rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches, W=640,H=300;
+const size=()=>{ const d=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||640; cv.width=w*d; cv.height=w*H/W*d; };
+size(); window.addEventListener("resize",()=>{ size(); if(rm) frame(0); });
+const T=$("#evT"),R=$("#evRh"),Wd=$("#evW");
+const STEPS=["The pump pushes water through the tubing. Tiny nozzles break it into very fine droplets.","The droplets meet the warm air. Heat energy flows from the air into the droplets (red arrows).","The heat lets water molecules escape. The droplet gets smaller as it turns into water vapor.","The air gave up heat, so it can be cooler. The vapor spreads out and the wind carries it along."];
+let step=0,auto=true,drops=[],puffs=[],acc=0,tStep=0;
+const ev=()=>{ const base=.15+.85*(100-(+R.value))/70; return Math.max(.08,Math.min(1,base*(.75+.25*((+T.value)-24)/16))); };
+const spawn=()=>drops.push({x:50,y:150+(Math.random()-.5)*14,vy:(Math.random()-.5)*10,l:0,r0:9+Math.random()*3});
+function info(){ const e=ev(),t=+T.value,rh=+R.value,w=+Wd.value;
+  $("#evTo").textContent=t+" °C"; $("#evRho").textContent=rh+" %"; $("#evWo").textContent=w+" m/s";
+  $("#evB2").style.width=(100-e*38).toFixed(0)+"%";
+  $("#evL").textContent=(e>.7?"Strong":e>.4?"Moderate":"Weak")+" cooling effect. "+(rh>=70?"Humid air holds little extra water, so less evaporates.":rh<50?"Dry air lets the droplets evaporate quickly.":"The droplets evaporate partly.")+(w>4?" Strong wind blows the mist away before it can cool the air.":"");
+  const ok=t>=31&&rh<70&&w<=4, why=[]; if(t<31) why.push("below 31 °C"); if(rh>=70) why.push("humidity is 70% or more"); if(w>4) why.push("wind is above 4 m/s");
+  const b=$("#evBadge"); b.className="evbadge "+(ok?"on":"off"); b.textContent=ok?"With these conditions, the real system would mist (31 °C or more, below 70%, wind 0–4 m/s).":"With these conditions, the real system would stay off: "+why.join(", ")+".";
+  $("#evDesc").textContent=STEPS[step]; document.querySelectorAll(".evtabs button").forEach(b=>b.classList.toggle("on",+b.dataset.s===step)); }
+function lab(i,txt,x,y,ax,ay,col){ ctx.globalAlpha=step===i?1:.3; ctx.fillStyle=col; ctx.strokeStyle=col; ctx.font="700 14px 'Source Sans 3',Segoe UI,sans-serif"; ctx.textAlign="center"; ctx.fillText(txt,x,y); ctx.lineWidth=1.2; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(x,y+5); ctx.lineTo(ax,ay); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; }
+function frame(dt){
+  const e=ev(),w=+Wd.value, k=cv.width/W; ctx.setTransform(k,0,0,k,0,0);
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(60,0,620,0); g.addColorStop(0,"rgba(255,150,90,.20)"); g.addColorStop(1,"rgba("+(255-Math.round(181*e))+","+(150+Math.round(13*e))+","+(90+Math.round(142*e))+",.34)");
+  ctx.fillStyle=g; ctx.fillRect(60,70,560,170);
+  ctx.fillStyle="#8a929a"; ctx.fillRect(8,136,34,28); ctx.fillStyle="#f1bd5a"; ctx.beginPath(); ctx.arc(46,150,6,0,6.3); ctx.fill();
+  if(dt){ acc+=dt; if(acc>.2){ acc=0; spawn(); }
+    drops.forEach(d=>{ d.l+=dt/4.4; d.x+=(70+w*9)*dt; d.y+=d.vy*dt-w*1.2*dt; });
+    drops=drops.filter(d=>{ const r=d.r0*(1-e*d.l*.96); if(d.l>=1||r<1.2){ for(let j=0;j<2+Math.round(e*3);j++) puffs.push({x:d.x,y:d.y,r:3+Math.random()*3,vx:(w*7)+(Math.random()-.5)*14,vy:-8-Math.random()*10,a:.6*e+.1}); return false; } return d.x<650; });
+    puffs.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=6*dt; p.a-=.22*dt; }); puffs=puffs.filter(p=>p.a>0&&p.x<700); }
+  puffs.forEach(p=>{ ctx.globalAlpha=Math.max(0,p.a)*(step===3?1.2:.8); ctx.fillStyle="#dfeaf3"; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.3); ctx.fill(); }); ctx.globalAlpha=1;
+  drops.forEach(d=>{ const r=d.r0*(1-e*d.l*.96);
+    if(d.l>.03 && e>.15){ ctx.strokeStyle="#ff7b88"; ctx.fillStyle="#ff7b88"; ctx.lineWidth=step===1?2.6:1.6; ctx.globalAlpha=(step===1?1:.55)*Math.min(1,e+.1)*(1-d.l*.5);
+      for(let a=0;a<4;a++){ const an=a*Math.PI/2+Math.PI/4+Math.sin(d.l*9)*.1, off=34+Math.sin(d.l*14+a)*4, x1=d.x+Math.cos(an)*off, y1=d.y+Math.sin(an)*off, x2=d.x+Math.cos(an)*(r+9), y2=d.y+Math.sin(an)*(r+9);
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.beginPath(); ctx.arc(x2,y2,2.2,0,6.3); ctx.fill(); } ctx.globalAlpha=1; }
+    ctx.fillStyle="#6bb8ee"; ctx.strokeStyle=step===2?"#fff":"#cfeaff"; ctx.lineWidth=step===2?2.6:1.4; ctx.beginPath(); ctx.arc(d.x,d.y,Math.max(1,r),0,6.3); ctx.fill(); ctx.stroke(); });
+  lab(0,"Fine water droplets",120,52,100,138,"#9ed0ff"); lab(1,"Heat energy absorbed",270,52,260,128,"#ff9aa4"); lab(2,"Evaporation",340,262,340,175,"#ffffff"); lab(3,"Water vapor",480,52,470,110,"#dfeaf3"); lab(3,"Cooling effect",540,266,540,205,"#7fdcff"); }
+function seed(){ drops=[]; puffs=[]; for(let i=0;i<8;i++){ drops.push({x:60+i*62,y:150+Math.sin(i)*10,vy:0,l:i/9,r0:10}); } }
+let on=true,last=performance.now(),tick=0;
+function loop(n){ const dt=Math.min(.05,(n-last)/1000); last=n; if(on){ if(auto){ tStep+=dt; if(tStep>5){ tStep=0; step=(step+1)%4; info(); } } frame(dt); } requestAnimationFrame(loop); }
+if("IntersectionObserver" in window) new IntersectionObserver(es=>es.forEach(x=>on=x.isIntersecting),{threshold:.1}).observe(cv);
+document.querySelectorAll(".evtabs button").forEach(b=>b.addEventListener("click",()=>{ step=+b.dataset.s; auto=false; $("#evAuto").textContent="▶ Resume tour"; info(); if(rm) frame(0); }));
+$("#evAuto").addEventListener("click",e=>{ auto=!auto; tStep=0; e.currentTarget.textContent=auto?"⏸ Pause tour":"▶ Resume tour"; });
+$("#evBurst").addEventListener("click",()=>{ for(let i=0;i<10;i++){ spawn(); drops[drops.length-1].x+=i*9; } if(rm) frame(0); });
+[T,R,Wd].forEach(i=>i.addEventListener("input",()=>{ info(); if(rm) frame(0); }));
+document.querySelectorAll(".evpre button").forEach(b=>b.addEventListener("click",()=>{ const [t,r,w]=b.dataset.p.split(",").map(Number); T.value=t; R.value=r; Wd.value=w; [T,R,Wd].forEach(i=>i.dispatchEvent(new Event("input",{bubbles:true}))); }));
+document.querySelectorAll(".evq button").forEach(b=>b.addEventListener("click",()=>{ $("#evQ").textContent=b.dataset.a==="dry"?"✓ Correct! Dry air can take up more water vapor, so more droplets evaporate and more heat is absorbed.":"Not quite. In humid air the air is already full of water vapor, so less mist evaporates. Try the Humid day button above!"; }));
+seed(); info(); if(rm) frame(0); else requestAnimationFrame(loop);
 })();
 </script>
 </body>
