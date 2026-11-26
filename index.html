@@ -1250,6 +1250,19 @@ html:not(.in-dash) #sfPop{display:none}
 .sfban .ex{width:30px;height:30px;border-radius:50%;background:#ff4a5c;color:#fff;display:grid;place-items:center;font:800 1.1rem var(--sans);animation:sfbg 1.2s ease-out infinite}
 .sfban .t{flex:1;min-width:200px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.sfbang,#sfPop .ex,.sfban .ex{animation:none}#view-safety *{animation:none!important}}
+.lay{align-items:start}.laysvg{width:100%;height:auto;max-height:78vh;display:block}
+.legend{display:grid;gap:12px}.lg{display:flex;gap:12px;align-items:flex-start}.lg i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:5px;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.lg b{display:block}.lg span{color:#cfd4d9;font-size:.95rem}
+.lyd{fill:#bfe6ff;opacity:0;animation:lyd 2.4s ease-out infinite}@keyframes lyd{0%{opacity:.9;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.lyw{stroke-dasharray:8 6;animation:lyw 1s linear infinite}@keyframes lyw{to{stroke-dashoffset:-28}}
+.evsteps{margin:0;padding-left:22px;display:grid;gap:12px;font-size:1.02rem;color:#d9dde1}.evsteps li::marker{color:#ff7b88;font-weight:800}
+.evw{align-items:start}#evSvg{width:100%;height:auto;display:block}
+.zh{font-size:1.2rem;margin:4px 0 6px}.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
+.zone{padding:16px 18px;border-top:4px solid var(--zc)}.z1{--zc:#ff5a6a}.z2{--zc:#aab1b8}.z3{--zc:#4aa3e8}
+.zt{font-weight:800;letter-spacing:.06em;color:var(--zc);font-size:.9rem}.zs{color:var(--muted);font-size:.85rem}
+.zr{font-family:var(--serif);font-size:2.4rem;font-weight:700;margin-top:6px;line-height:1.1}.zr small{font-family:var(--sans);font-size:1rem;color:var(--muted);margin-left:3px}.zr2{color:#d9dde1;font-weight:600;margin-top:2px}
+@media(max-width:720px){.zones{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lyd,.lyw{animation:none}.lyd{opacity:.5}}
 </style>
 <script>document.documentElement.classList.add("safety-lock");window.__safetyLock=true;</script>
 </head>
@@ -1532,6 +1545,77 @@ html:not(.in-dash) #sfPop{display:none}
   </div>
 </section>
 
+<section class="sec alt" id="sec-layout">
+  <div class="wrap">
+    <div class="eyebrow rv">The installation</div>
+    <h2 class="t rv" style="max-width:none">UNDERSTANDING THE WAITING SHED LAYOUT</h2>
+    <p class="lead rv">The PUP ITECH waiting shed is a tall (portrait) rectangle. A diagonal line splits it into two zones so the conditions in each can be compared.</p>
+    <div class="two-col lay">
+      <div class="card rv"><div class="body"><svg class="laysvg" viewBox="0 0 440 560" role="img" aria-label="Top view of the portrait waiting shed. The upper-left triangle is the non-misting zone and the lower-right triangle is the misting zone. Sixteen nozzles sit along the right and bottom outer edges. Sensor S1 is in the non-misting zone, S2 at the center and S3 in the misting zone. Wind blows from east toward northeast.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b98cff"/></marker></defs>
+<polygon points="90,60 330,60 90,500" fill="rgba(255,90,106,.2)" stroke="#ff5a6a" stroke-width="2"/>
+<polygon points="330,60 330,500 90,500" fill="rgba(74,163,232,.3)" stroke="#4aa3e8" stroke-width="2"/>
+<line x1="90" y1="500" x2="330" y2="60" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="90" y="60" width="240" height="440" fill="none" stroke="#e9edf0" stroke-width="3"/>
+<g font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" text-anchor="middle"><text x="168" y="104" fill="#ff9aa4" font-size="14">NON-MISTING ZONE</text><text x="250" y="466" fill="#9ed0ff" font-size="14">MISTING ZONE</text></g>
+<circle class="lyd" cx="330" cy="81.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="81.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="81.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="123.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="123.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="123.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="166.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.70s"/><circle class="lyd" cx="330" cy="166.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.50s"/><circle cx="330" cy="166.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="208.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:1.05s"/><circle class="lyd" cx="330" cy="208.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.85s"/><circle cx="330" cy="208.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="251.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="251.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="251.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="293.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="293.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="293.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="336.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.70s"/><circle class="lyd" cx="330" cy="336.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.50s"/><circle cx="330" cy="336.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="378.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:1.05s"/><circle class="lyd" cx="330" cy="378.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.85s"/><circle cx="330" cy="378.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="421.25" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.00s"/><circle class="lyd" cx="330" cy="421.25" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:0.80s"/><circle cx="330" cy="421.25" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="330" cy="463.75" r="2.4" style="--dx:-58px;--dy:-12px;animation-delay:0.35s"/><circle class="lyd" cx="330" cy="463.75" r="2.4" style="--dx:-55px;--dy:-14px;animation-delay:1.15s"/><circle cx="330" cy="463.75" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="323.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.70s"/><circle class="lyd" cx="323.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.50s"/><circle cx="323.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="281.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:1.05s"/><circle class="lyd" cx="281.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.85s"/><circle cx="281.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="238.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.00s"/><circle class="lyd" cx="238.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:0.80s"/><circle cx="238.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="196.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.35s"/><circle class="lyd" cx="196.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.15s"/><circle cx="196.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="153.75" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:0.70s"/><circle class="lyd" cx="153.75" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.50s"/><circle cx="153.75" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/><circle class="lyd" cx="111.25" cy="500" r="2.4" style="--dx:-12px;--dy:-58px;animation-delay:1.05s"/><circle class="lyd" cx="111.25" cy="500" r="2.4" style="--dx:-9px;--dy:-60px;animation-delay:1.85s"/><circle cx="111.25" cy="500" r="7" fill="#f1bd5a" stroke="#fff" stroke-width="1.5"/>
+<g font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" font-size="13" text-anchor="middle">
+<circle cx="150" cy="190" r="13" fill="#ff5a6a" stroke="#fff" stroke-width="2"/><text x="150" y="195" fill="#fff">S1</text>
+<circle cx="210" cy="280" r="13" fill="#9aa2aa" stroke="#fff" stroke-width="2"/><text x="210" y="285" fill="#fff">S2</text>
+<circle cx="288" cy="400" r="13" fill="#4aa3e8" stroke="#fff" stroke-width="2"/><text x="288" y="405" fill="#fff">S3</text></g>
+<path class="lyw" d="M352 230L408 196" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path class="lyw" d="M352 290L408 256" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><path class="lyw" d="M352 350L408 316" stroke="#b98cff" stroke-width="3.5" fill="none" marker-end="url(#ah)"/><text x="372" y="410" fill="#c9b0ff" font-size="13" font-weight="800" font-family="Source Sans 3,Segoe UI,sans-serif" text-anchor="middle">WIND</text><text x="372" y="426" fill="#c9b0ff" font-size="12" font-family="Source Sans 3,Segoe UI,sans-serif" text-anchor="middle">E → NE</text>
+<g transform="translate(50 84)" font-family="Source Sans 3,Segoe UI,sans-serif" font-weight="800" font-size="13" fill="#e9edf0" text-anchor="middle"><circle r="26" fill="rgba(0,0,0,.4)" stroke="#8a929a"/><path d="M0 -22L5 0L0 22L-5 0Z" fill="#8a929a"/><path d="M0 -22L5 0L-5 0Z" fill="#ff5a6a"/><text y="-32" fill="#ff9aa4">N</text><text x="38" y="5">E</text><text y="46">S</text><text x="-38" y="5">W</text><path d="M14 -14L24 -24" stroke="#c9b0ff" stroke-width="3"/><text x="34" y="-26" fill="#c9b0ff" font-size="12">NE</text></g>
+<text x="210" y="538" text-anchor="middle" fill="#a6aeb6" font-size="12" font-family="Source Sans 3,Segoe UI,sans-serif">Conceptual top view · not to scale</text></svg></div></div>
+      <div class="rv legend">
+        <div class="lg"><i style="background:#ff5a6a"></i><div><b>Non-misting zone (upper left)</b><span>No nozzles here. Wind may still carry a little mist across.</span></div></div>
+        <div class="lg"><i style="background:#4aa3e8"></i><div><b>Misting zone (lower right)</b><span>Mist sprays inward from the nozzles.</span></div></div>
+        <div class="lg"><i style="background:#f1bd5a"></i><div><b>16 nozzles</b><span>Only along the right and bottom outer edges, pointing inward. None in the middle, none on the diagonal, none in the non-misting zone.</span></div></div>
+        <div class="lg"><i style="background:#ff5a6a"></i><div><b>S1 · Non-misting zone sensor</b><span>Reference reading (red).</span></div></div>
+        <div class="lg"><i style="background:#9aa2aa"></i><div><b>S2 · Center sensor</b><span>Center reading (gray).</span></div></div>
+        <div class="lg"><i style="background:#4aa3e8"></i><div><b>S3 · Misting zone sensor</b><span>Conditions where the mist is (blue).</span></div></div>
+        <div class="lg"><i style="background:#b98cff"></i><div><b>Wind: East → Northeast</b><span>Illustrative setting for this diagram. The anemometer measures wind speed only, not direction.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="sec-evap">
+  <div class="wrap">
+    <div class="eyebrow rv">The science</div>
+    <h2 class="t rv" style="max-width:none">HOW DOES EVAPORATIVE COOLING WORK?</h2>
+    <p class="lead rv">When water turns into vapor, it takes heat from the air around it. That is why fine mist can make nearby air cooler, when the conditions are right.</p>
+    <div class="two-col evw">
+      <div class="card rv"><div class="body">
+        <svg id="evSvg" viewBox="0 0 520 270" role="img" aria-label="A water droplet leaves a nozzle, absorbs heat from the air, shrinks as it evaporates, and turns into water vapor.">
+          <defs><linearGradient id="evc" x1="0" x2="1"><stop offset="0" stop-color="#4aa3e8" stop-opacity="0"/><stop offset="1" stop-color="#4aa3e8" stop-opacity=".55"/></linearGradient></defs>
+          <rect x="10" y="60" width="500" height="150" rx="14" fill="rgba(255,255,255,.04)"/>
+          <rect id="evCool" x="260" y="60" width="250" height="150" rx="14" fill="url(#evc)" opacity="0"/>
+          <rect x="14" y="116" width="34" height="28" rx="6" fill="#8a929a"/><circle cx="52" cy="130" r="6" fill="#f1bd5a"/>
+          <g id="evVap" fill="#dfeaf3"><circle r="9"/><circle r="7"/><circle r="10"/><circle r="6"/><circle r="8"/></g>
+          <g id="evHeat" stroke="#ff7b88" stroke-width="3" stroke-linecap="round" fill="#ff7b88"><path d="M-40 -34L-20 -17"/><path d="M40 -34L20 -17"/><path d="M-40 34L-20 17"/><path d="M40 34L20 17"/></g>
+          <circle id="evDrop" r="14" cy="130" fill="#6bb8ee" stroke="#cfeaff" stroke-width="2"/>
+          <g font-family="Source Sans 3,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#e9edf0">
+            <text x="70" y="38">Fine water droplets</text><path d="M120 44L140 112" stroke="#6b727a" stroke-dasharray="3 3"/>
+            <text x="230" y="38" fill="#ff9aa4">Heat energy absorbed</text>
+            <text x="150" y="238" fill="#bfe6ff">Evaporation</text>
+            <text x="390" y="38" fill="#dfeaf3">Water vapor</text>
+            <text x="330" y="238" fill="#9ed0ff">Cooling effect</text></g>
+        </svg>
+        <div class="slider"><label for="evRh">Air humidity <output id="evRho">50 %</output></label><input id="evRh" class="hum" type="range" min="30" max="100" step="1" value="50"></div>
+        <p class="hnote" id="evMsg" aria-live="polite"></p>
+      </div></div>
+      <ol class="evsteps rv">
+        <li>The pump pushes water through high-pressure tubing.</li>
+        <li>Water leaves through very small nozzles.</li>
+        <li>The nozzles make very fine droplets.</li>
+        <li>The droplets meet the surrounding air.</li>
+        <li>Some droplets evaporate. They absorb heat energy from the air.</li>
+        <li>Losing heat can lower the air temperature under suitable conditions.</li>
+        <li>The cooler air may feel more comfortable in the misting area.</li>
+      </ol>
+    </div>
+    <p class="hnote rv">Not every droplet evaporates instantly, and misting does not always lower the temperature. High humidity limits evaporation, and wind changes where the mist goes. Try the humidity slider.</p>
+  </div>
+</section>
 <section class="sec vid" id="sec-video">
   <div class="wrap" style="text-align:center">
     <div class="eyebrow rv">Watch</div>
@@ -1829,13 +1913,24 @@ The formula is adjusted for very dry or very humid air. Below 80 °F the heat in
   <div class="sfban" id="sfBan"><span class="ex" aria-hidden="true">!</span><span class="t">Important: please read the Safety Precautions for the PUP ITECH waiting shed misting system.</span><button class="btn sm" data-gosafety type="button">Read now</button></div>
 
   <div class="readings">
-    <div class="card reading"><div class="lab">Temperature</div><div class="val"><span data-v="temp">–</span><small>°C</small></div><div class="sub" data-s="temp"></div></div>
-    <div class="card reading"><div class="lab">Humidity</div><div class="val"><span data-v="rh">–</span><small>%</small></div><div class="sub" data-s="rh"></div></div>
+    <div class="card reading"><div class="lab">Average Temperature — 3 Sensors</div><div class="val"><span data-v="temp">–</span><small>°C</small></div><div class="sub" data-s="temp"></div></div>
+    <div class="card reading"><div class="lab">Average Humidity — 3 Sensors</div><div class="val"><span data-v="rh">–</span><small>%</small></div><div class="sub" data-s="rh"></div></div>
     <div class="card reading"><div class="lab">Feels like (heat index)</div><div class="val"><span data-v="hi">–</span><small>°C</small></div><div class="sub" data-s="hi"></div></div>
     <div class="card reading"><div class="lab">Wind speed</div><div class="val"><span data-v="wind">–</span><small>m/s</small></div><div class="sub" data-s="wind"></div></div>
     <div class="card reading mist nodata" id="mistCard"><div class="lab">Misting</div><div class="val"><span class="dot" id="mistDot"></span><span id="mistText">NO DATA</span></div><div class="sub" id="mistSub"></div></div>
   </div>
 
+  <h3 class="zh">Environmental Readings by Zone</h3>
+  <p class="vintro" id="zNote" style="margin-bottom:10px"></p>
+  <div class="zones">
+    <div class="card zone z1"><div class="zt">NON-MISTING ZONE</div><div class="zs">Sensor S1</div><div class="zr"><span data-z="t1">–</span><small>°C</small></div><div class="zr2"><span data-z="h1">–</span> % relative humidity</div></div>
+    <div class="card zone z2"><div class="zt">CENTER</div><div class="zs">Sensor S2</div><div class="zr"><span data-z="t2">–</span><small>°C</small></div><div class="zr2"><span data-z="h2">–</span> % relative humidity</div></div>
+    <div class="card zone z3"><div class="zt">MISTING ZONE</div><div class="zs">Sensor S3</div><div class="zr"><span data-z="t3">–</span><small>°C</small></div><div class="zr2"><span data-z="h3">–</span> % relative humidity</div></div>
+  </div>
+  <div class="charts" id="zCh" style="display:none;margin-bottom:18px">
+    <div class="card chartbox"><h3>Temperature by zone (°C)</h3><div class="cv"><canvas id="cZoneT"></canvas></div></div>
+    <div class="card chartbox"><h3>Relative humidity by zone (%)</h3><div class="cv"><canvas id="cZoneH"></canvas></div></div>
+  </div>
   <div class="grid2">
     <div class="card"><h3>WHY IS THE MIST ON OR OFF?</h3><div class="body" id="decisionHome"></div></div>
     <div class="card">
@@ -3517,6 +3612,20 @@ function isFreshRow(row) {
   return Math.min(byClock, byChange) <= STALE_S;
 }
 
+const ZK=[["temp_non_mist_c","humidity_non_mist"],["temp_center_c","humidity_center"],["temp_mist_c","humidity_mist"]], zc={};
+function zoneUpdate(row,fresh){
+  const has=!!row && ZK.every(k=>(k[0] in row)&&(k[1] in row));
+  ZK.forEach((k,i)=>{ const ok=has&&fresh; $('[data-z="t'+(i+1)+'"]').textContent=fmt(ok?num(row[k[0]]):NaN,1); $('[data-z="h'+(i+1)+'"]').textContent=fmt(ok?num(row[k[1]]):NaN,0); });
+  $("#zNote").textContent = !row ? "Waiting for data…" : !has ? "Per-sensor readings (S1, S2, S3) are not being sent to the database yet. They will appear here once the ESP32 and Supabase are updated." : !fresh ? "No recent data, so the zone readings are hidden until new data arrives." : "Three DHT22 sensors in three different places. The average above combines the valid sensor readings.";
+  $("#zCh").style.display = has ? "" : "none";
+  if(!has || typeof Chart==="undefined") return;
+  if(!zc.t){
+    const ds=(a,b,c)=>[{label:"Non-misting zone (S1)",data:[],borderColor:"#ff5a6a",backgroundColor:"#ff5a6a"},{label:"Center (S2)",data:[],borderColor:"#aab1b8",backgroundColor:"#aab1b8"},{label:"Misting zone (S3)",data:[],borderColor:"#4aa3e8",backgroundColor:"#4aa3e8"}];
+    zc.t=mkChart("cZoneT",ds(),true); zc.h=mkChart("cZoneH",ds(),true);
+  }
+  const asc=liveRows.slice().reverse(), labels=asc.map(r=>fmtTime(r.recorded_at,{year:undefined,month:undefined,day:undefined,hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+  [[zc.t,0],[zc.h,1]].forEach(([c,j])=>{ c.data.labels=labels; c.data.datasets.forEach((d,i)=>{ d.data=asc.map(r=>num(r[ZK[i][j]])); }); c.update("none"); });
+}
 function renderLive(){
   const row = liveRows[0];
 const fresh = isFreshRow(row);
@@ -3539,6 +3648,7 @@ const fresh = isFreshRow(row);
   $('[data-s="rh"]').textContent   = e ? (e.hOK?"Dry enough (below 70%)":"Too humid (70% or more)") : "";
   $('[data-s="hi"]').textContent   = row ? hiCategory(v("heat_index")) : "";
   $('[data-s="wind"]').textContent = e ? (e.wOK?"Calm enough (0–4 m/s)":"Too windy (above 4 m/s)") : "";
+  zoneUpdate(row,fresh);
 
   // misting card
   const mc=$("#mistCard"), mt=$("#mistText"), md=$("#mistDot"), ms=$("#mistSub");
@@ -3923,6 +4033,24 @@ routeBuild(); routeFX();
 window.addEventListener("resize",()=>{ routeBuild(); routeFX(); });
 window.addEventListener("load",()=>{ routeBuild(); routeFX(); });
 if("ResizeObserver" in window && $("#route")) new ResizeObserver(()=>{ routeBuild(); routeFX(); }).observe($("#route"));
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), svg=$("#evSvg"); if(!svg) return;
+const drop=$("#evDrop"), heat=$("#evHeat"), cool=$("#evCool"), vap=[...document.querySelectorAll("#evVap circle")], rh=$("#evRh"), msg=$("#evMsg"), out=$("#evRho");
+const rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches; let on=true;
+function ev(){ return .15+.85*(100-(+rh.value))/70; }
+function words(){ const e=ev(); out.textContent=rh.value+" %"; msg.textContent= e>.7?"Dry air: the droplet evaporates quickly and absorbs a lot of heat, so the cooling effect can be strong.": e>.4?"Moderate humidity: the droplet evaporates partly, so the cooling effect is moderate.":"Humid air: very little water can evaporate, so the cooling effect is weak. Droplets may stay as water."; }
+function draw(t){ const e=ev(), x=70+t*390, r=Math.max(1,14*(1-e*t*.95)), a=t<.04?0:1;
+  drop.setAttribute("cx",x); drop.setAttribute("cy",130+Math.sin(t*7)*7); drop.setAttribute("r",r); drop.setAttribute("opacity",t>.97?0:1);
+  heat.setAttribute("transform","translate("+x+" "+(130+Math.sin(t*7)*7)+") scale("+(1+.15*Math.sin(t*30))+")"); heat.setAttribute("opacity",(a*e*.95).toFixed(2));
+  cool.setAttribute("opacity",(e*.5*Math.min(1,t*1.6)).toFixed(2));
+  vap.forEach((c,i)=>{ const s=Math.max(0,(t-.45-i*.04)*2.2); c.setAttribute("cx",x-10+i*18); c.setAttribute("cy",100+(i%3)*30-s*20); c.setAttribute("opacity",Math.min(.55,s*e*.9).toFixed(2)); c.setAttribute("transform","scale(1)"); }); }
+words(); rh.addEventListener("input",()=>{ words(); if(rm) draw(.6); });
+if(rm){ draw(.6); return; }
+if("IntersectionObserver" in window) new IntersectionObserver(es=>es.forEach(x=>on=x.isIntersecting),{threshold:.1}).observe(svg);
+let t0=performance.now(); (function f(n){ if(on) draw(((n-t0)%4200)/4200); requestAnimationFrame(f); })(t0);
 })();
 </script>
 </body>
