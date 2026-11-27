@@ -1263,7 +1263,7 @@ html:not(.in-dash) #sfPop{display:none}
 .zr{font-family:var(--serif);font-size:2.4rem;font-weight:700;margin-top:6px;line-height:1.1}.zr small{font-family:var(--sans);font-size:1rem;color:var(--muted);margin-left:3px}.zr2{color:#d9dde1;font-weight:600;margin-top:2px}
 @media(max-width:720px){.zones{grid-template-columns:1fr}}
 .pw{animation:pw var(--d) ease-in-out infinite alternate}@keyframes pw{to{transform:translate(var(--dx),var(--dy))}}
-#svy{position:fixed;inset:0;z-index:140;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.72)}#svy.show{display:grid}html.in-dash #svy{display:none!important}
+#svy{position:fixed;inset:0;z-index:140;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.72)}#svy.show{display:grid}.svk{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px;font-size:.92rem;color:#d9dde1;cursor:pointer}.svk input{width:18px;height:18px;accent-color:#c4283a}
 .svc{position:relative;width:min(480px,100%);padding:44px 26px 26px;border-radius:22px;background:linear-gradient(160deg,#2a1014,#14161a);border:2px solid #ff7b88;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 8px rgba(255,90,106,.15);text-align:center;animation:svin .55s cubic-bezier(.3,1.5,.5,1)}
 @keyframes svin{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
 .svc .ic{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,#c4283a,#7a0f1c);border:3px solid #ff9aa4;display:grid;place-items:center;font-size:2rem;animation:ticob 1.8s ease-in-out infinite}
@@ -1379,7 +1379,7 @@ html:not(.in-dash) #sfPop{display:none}
   <button class="mbell" id="mbell" type="button" hidden>🔔 Notify me</button>
 </div>
 <div id="sfPop" role="alertdialog" aria-labelledby="sfPopT"><div class="ex" aria-hidden="true">!</div><div><b id="sfPopT">Important: Safety Precautions</b><p>Before using the misting area, please read the Do’s and Don’ts. It only takes about a minute.</p><div class="row"><button class="btn sm" data-gosafety type="button">View now</button><button class="btn sm ghost" id="sfPopX" type="button">Later</button></div></div></div>
-<div id="svy" role="dialog" aria-modal="true" aria-labelledby="svyT"><div class="svc"><button class="svx" id="svyX" type="button" aria-label="Close">×</button><div class="ic" aria-hidden="true">📋</div><h3 id="svyT">Waiting Shed Utilization and Heat Index Awareness Survey</h3><p>Help our PUP ITECH research! Tell us how you use the waiting shed and what you know about the heat index. It only takes a few minutes.</p><div class="row"><a class="btn big" id="svyGo" href="https://forms.gle/8vzumnzxjR8TpDA69" target="_blank" rel="noopener">Answer the survey →</a><button class="btn ghost" id="svyLater" type="button">Maybe later</button></div></div></div>
+<div id="svy" role="dialog" aria-modal="true" aria-labelledby="svyT"><div class="svc"><button class="svx" id="svyX" type="button" aria-label="Close">×</button><div class="ic" aria-hidden="true">📋</div><h3 id="svyT">Waiting Shed Utilization and Heat Index Awareness Survey</h3><p>Help our PUP ITECH research! Tell us how you use the waiting shed and what you know about the heat index. It only takes a few minutes.</p><label class="svk"><input type="checkbox" id="svyHide"> I already answered the survey. Don’t show this again.</label><div class="row"><a class="btn big" id="svyGo" href="https://forms.gle/8vzumnzxjR8TpDA69" target="_blank" rel="noopener">Answer the survey →</a><button class="btn ghost" id="svyLater" type="button">Maybe later</button></div></div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="misty" data-mood="hello">
   <button class="mx" id="mx" type="button" aria-label="Hide Misty">×</button>
@@ -2539,7 +2539,7 @@ function setMode(dash, tab){
   rootEl.classList.toggle("in-dash", dash);
   if(!dash){ mistyReplace(); surveyMaybe(); }
   window.scrollTo({top:0,left:0,behavior:"instant"});
-  if(dash){ show(tab||"home"); updTabs(); nudgeTabs(); sfPopMaybe(); }
+  if(dash){ show(tab||"home"); updTabs(); nudgeTabs(); sfPopMaybe(); surveyMaybe(); }
   onScroll();
 }
 let curtainBusy=false;
@@ -2666,14 +2666,13 @@ const sfDone=()=>{ try{ return localStorage.getItem("pupSafetyDone")==="1"; }cat
 if(sfDone()){ const bn=document.getElementById("sfBan"); if(bn) bn.remove(); }
 else { const sb=$('nav.tabs button[data-view="safety"]'); if(sb) sb.insertAdjacentHTML("beforeend",'<span class="sfbang" aria-hidden="true" title="Important">!</span>'); }
 function sfPopMaybe(){ const p=document.getElementById("sfPop"); if(!p||sfDone()) return;
-  setTimeout(()=>{ if(inDashMode() && !sfDone() && !$("#view-safety").classList.contains("active")){ p.classList.add("show"); sfx("ding"); setTimeout(()=>p.classList.remove("show"),14000); } },1400); }
-let svyLast=0;
-function surveyMaybe(){ let a=false; try{ a=localStorage.getItem("pupSurveyDone")==="1"; }catch(e){} if(a||Date.now()-svyLast<120000) return;
-  setTimeout(()=>{ if(inDashMode()) return; svyLast=Date.now(); $("#svy").classList.add("show"); sfx("ding"); $("#svyGo").focus(); },1500); }
-const svyClose=()=>$("#svy").classList.remove("show");
-$("#svyX").addEventListener("click",svyClose); $("#svyLater").addEventListener("click",svyClose);
-$("#svyGo").addEventListener("click",()=>{ try{ localStorage.setItem("pupSurveyDone","1"); }catch(e){} svyClose(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") svyClose(); });
+  setTimeout(()=>{ if(inDashMode() && !sfDone() && !$("#svy").classList.contains("show") && !$("#view-safety").classList.contains("active")){ p.classList.add("show"); sfx("ding"); setTimeout(()=>p.classList.remove("show"),14000); } },2400); }
+const svyHidden=()=>{ try{ return localStorage.getItem("pupSurveyHide")==="1"; }catch(e){ return false; } };
+function surveyMaybe(){ if(svyHidden()) return;
+  setTimeout(()=>{ if(svyHidden()||$("#svy").classList.contains("show")) return; $("#svy").classList.add("show"); sfx("ding"); $("#svyGo").focus(); },1500); }
+function svyClose(){ if($("#svyHide").checked){ try{ localStorage.setItem("pupSurveyHide","1"); }catch(e){} } $("#svy").classList.remove("show"); if(inDashMode()) sfPopMaybe(); }
+$("#svyX").addEventListener("click",svyClose); $("#svyLater").addEventListener("click",svyClose); $("#svyGo").addEventListener("click",svyClose);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#svy").classList.contains("show")) svyClose(); });
 $$("[data-gosafety]").forEach(b=>b.addEventListener("click",()=>{ $("#sfPop").classList.remove("show"); show("safety"); }));
 $("#sfPopX").addEventListener("click",()=>$("#sfPop").classList.remove("show"));
 $$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view==="safety") $("#sfPop").classList.remove("show"); }));
@@ -4002,7 +4001,7 @@ function bootRun(){
 }
 {const bb=$("#boot"); if(bb) bb.remove();}
 window.__sfx=sfx;
-document.addEventListener("safety-done",()=>{ if(window.__pendHit){ rootEl.classList.add("in-dash"); show(window.__pendHit); updTabs(); sfPopMaybe(); } else surveyMaybe(); bootOn=false; bootQ.splice(0).forEach(markIn); window.scrollTo(0,0); mistyCur=""; mistyUpdate(); onScroll(); });
+document.addEventListener("safety-done",()=>{ if(window.__pendHit){ rootEl.classList.add("in-dash"); show(window.__pendHit); updTabs(); sfPopMaybe(); } surveyMaybe(); bootOn=false; bootQ.splice(0).forEach(markIn); window.scrollTo(0,0); mistyCur=""; mistyUpdate(); onScroll(); });
 /* Misty keeps peeking out of a random side of the author's box (normal colours, full body shape outside the edge) and reacts */
 function cloneMisty(tag){
   const c=mchar.querySelector("svg").cloneNode(true), map={};
