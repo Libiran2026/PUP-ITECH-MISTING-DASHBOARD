@@ -1269,7 +1269,7 @@ html:not(.in-dash) #sfPop{display:none}
 .svc .ic{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,#c4283a,#7a0f1c);border:3px solid #ff9aa4;display:grid;place-items:center;font-size:2rem;animation:ticob 1.8s ease-in-out infinite}
 .svc h3{font-size:1.35rem;padding:0;margin-bottom:10px}.svc p{color:#d9dde1;margin-bottom:18px}
 .svc .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.svc a.btn{text-decoration:none;display:inline-block}
-.svx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}
+.svw{position:relative;width:min(480px,100%)}.svw .svc{width:100%;z-index:1}.svc .ic{padding:0!important}.svc .ic svg{display:block}.svx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.lyd,.lyw,.pw,.svc .ic{animation:none}.lyd{opacity:.5}}
 #evC{width:100%;aspect-ratio:640/300;display:block;border-radius:12px;background:#0f1318}
 .evtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.evtabs button{flex:1 1 0;min-width:110px;padding:8px 6px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#d9dde1;font-weight:700;font-size:.88rem;cursor:pointer}
@@ -1379,7 +1379,7 @@ html:not(.in-dash) #sfPop{display:none}
   <button class="mbell" id="mbell" type="button" hidden>🔔 Notify me</button>
 </div>
 <div id="sfPop" role="alertdialog" aria-labelledby="sfPopT"><div class="ex" aria-hidden="true">!</div><div><b id="sfPopT">Important: Safety Precautions</b><p>Before using the misting area, please read the Do’s and Don’ts. It only takes about a minute.</p><div class="row"><button class="btn sm" data-gosafety type="button">View now</button><button class="btn sm ghost" id="sfPopX" type="button">Later</button></div></div></div>
-<div id="svy" role="dialog" aria-modal="true" aria-labelledby="svyT"><div class="svc"><button class="svx" id="svyX" type="button" aria-label="Close">×</button><div class="ic" aria-hidden="true">📋</div><h3 id="svyT">Waiting Shed Utilization and Heat Index Awareness Survey</h3><p>Help our PUP ITECH research! Tell us how you use the waiting shed and what you know about the heat index. It only takes a few minutes.</p><label class="svk"><input type="checkbox" id="svyHide"> I already answered the survey. Don’t show this again.</label><div class="row"><a class="btn big" id="svyGo" href="https://forms.gle/8vzumnzxjR8TpDA69" target="_blank" rel="noopener">Answer the survey →</a><button class="btn ghost" id="svyLater" type="button">Maybe later</button></div></div></div>
+<div id="svy" role="dialog" aria-modal="true" aria-labelledby="svyT"><div class="svw"><div class="apk" id="svPk" data-mood="hello"><div class="apk-in"></div></div><div class="apk-bub" id="svB"></div><div class="svc"><button class="svx" id="svyX" type="button" aria-label="Close">×</button><div class="ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 32 32"><rect x="6" y="5" width="20" height="23" rx="3.5" fill="#fff"/><rect x="11" y="2.5" width="10" height="6.5" rx="2.5" fill="#f1bd5a" stroke="#7a0f1c" stroke-width="1.2"/><path d="M10.5 14h11M10.5 18.5h11M10.5 23h7" stroke="#8f1220" stroke-width="2" stroke-linecap="round"/></svg></div><h3 id="svyT">Waiting Shed Utilization and Heat Index Awareness Survey</h3><p>Help our PUP ITECH research! Tell us how you use the waiting shed and what you know about the heat index. It only takes a few minutes.</p><label class="svk"><input type="checkbox" id="svyHide"> I already answered the survey. Don’t show this again.</label><div class="row"><a class="btn big" id="svyGo" href="https://forms.gle/8vzumnzxjR8TpDA69" target="_blank" rel="noopener">Answer the survey →</a><button class="btn ghost" id="svyLater" type="button">Maybe later</button></div></div></div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="misty" data-mood="hello">
   <button class="mx" id="mx" type="button" aria-label="Hide Misty">×</button>
@@ -2667,10 +2667,33 @@ if(sfDone()){ const bn=document.getElementById("sfBan"); if(bn) bn.remove(); }
 else { const sb=$('nav.tabs button[data-view="safety"]'); if(sb) sb.insertAdjacentHTML("beforeend",'<span class="sfbang" aria-hidden="true" title="Important">!</span>'); }
 function sfPopMaybe(){ const p=document.getElementById("sfPop"); if(!p||sfDone()) return;
   setTimeout(()=>{ if(inDashMode() && !sfDone() && !$("#svy").classList.contains("show") && !$("#view-safety").classList.contains("active")){ p.classList.add("show"); sfx("ding"); setTimeout(()=>p.classList.remove("show"),14000); } },2400); }
+const svyPeek=(function(){
+  const wrap=document.querySelector(".svw"), pk=$("#svPk"), bub=$("#svB");
+  const MS=[["hello","Hello! 👋"],["excited","Answer our survey, please! 📋"],["joy","How are you? 😊"],["wow","Answer please! 🙏"],["excited","It only takes a minute! ⏱️"],["hello","Thank you! 💖"]];
+  let tm=[],run=false,lastSide="",li=-1; const R=(a,b)=>a+Math.random()*(b-a), later=(f,ms)=>tm.push(setTimeout(f,ms));
+  const T=(cx,cy,r)=>"translate("+(cx-48).toFixed(0)+"px,"+(cy-63).toFixed(0)+"px) rotate("+r.toFixed(0)+"deg)";
+  function peek(){ if(!run) return;
+    const W=wrap.offsetWidth,H=wrap.offsetHeight,sides=window.innerWidth<700?["top","bottom"]:["top","right","bottom","left"];
+    let s; do{ s=sides[Math.floor(Math.random()*sides.length)]; }while(s===lastSide&&sides.length>1); lastSide=s;
+    const tilt=R(-10,10), cx=R(70,W-70), cy=R(100,H-100); let hid,pop;
+    bub.style.left=bub.style.right=bub.style.top="auto";
+    if(s==="top"){ hid=T(cx,70,tilt); pop=T(cx,-47,tilt); bub.style.top="-70px"; }
+    else if(s==="bottom"){ hid=T(cx,H-70,180+tilt); pop=T(cx,H+47,180+tilt); bub.style.top=(H+40)+"px"; }
+    else if(s==="left"){ hid=T(70,cy,-90+tilt); pop=T(-47,cy,-90+tilt); bub.style.right=(W+124)+"px"; bub.style.top=(cy-20)+"px"; }
+    else { hid=T(W-70,cy,90+tilt); pop=T(W+47,cy,90+tilt); bub.style.left=(W+124)+"px"; bub.style.top=(cy-20)+"px"; }
+    if(s==="top"||s==="bottom"){ if(cx+60+200>W+60) bub.style.right=(W-cx+50)+"px"; else bub.style.left=(cx+56)+"px"; }
+    li=(li+1)%MS.length; const m=MS[li];
+    pk.dataset.mood=m[0]; bub.textContent=m[1]; pk.classList.remove("go"); pk.style.transform=hid; void pk.offsetWidth; pk.classList.add("go"); pk.style.transform=pop; sfx("bootpeek",Math.floor(Math.random()*4));
+    later(()=>{ if(run){ bub.classList.add("show"); sfx("mood_"+(m[0]==="joy"?"joy":m[0])); } },350);
+    later(()=>{ bub.classList.remove("show"); pk.style.transform=hid; },2700);
+    later(peek,3500);
+  }
+  return { start(){ if(run) return; if(!pk.querySelector("svg")) pk.querySelector(".apk-in").appendChild(cloneMisty("svy")); run=true; later(peek,700); }, stop(){ run=false; tm.forEach(clearTimeout); tm=[]; bub.classList.remove("show"); pk.classList.remove("go"); pk.style.transform="translate(0,-500px)"; } };
+})();
 const svyHidden=()=>{ try{ return localStorage.getItem("pupSurveyHide")==="1"; }catch(e){ return false; } };
 function surveyMaybe(){ if(svyHidden()) return;
-  setTimeout(()=>{ if(svyHidden()||$("#svy").classList.contains("show")) return; $("#svy").classList.add("show"); sfx("ding"); $("#svyGo").focus(); },1500); }
-function svyClose(){ if($("#svyHide").checked){ try{ localStorage.setItem("pupSurveyHide","1"); }catch(e){} } $("#svy").classList.remove("show"); if(inDashMode()) sfPopMaybe(); }
+  setTimeout(()=>{ if(svyHidden()||$("#svy").classList.contains("show")) return; $("#svy").classList.add("show"); sfx("ding"); $("#svyGo").focus(); svyPeek.start(); },1500); }
+function svyClose(){ if($("#svyHide").checked){ try{ localStorage.setItem("pupSurveyHide","1"); }catch(e){} } $("#svy").classList.remove("show"); svyPeek.stop(); if(inDashMode()) sfPopMaybe(); }
 $("#svyX").addEventListener("click",svyClose); $("#svyLater").addEventListener("click",svyClose); $("#svyGo").addEventListener("click",svyClose);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#svy").classList.contains("show")) svyClose(); });
 $$("[data-gosafety]").forEach(b=>b.addEventListener("click",()=>{ $("#sfPop").classList.remove("show"); show("safety"); }));
