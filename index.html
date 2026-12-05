@@ -4,6 +4,294 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PUP ITECH Automated Roof-Mounted Misting System</title>
+<script>
+  /*
+  =========================================================================
+  PUP ITECH MISTING SYSTEM - WEBSITE ADD-ON  (misting-addon.js)
+
+  What it adds to your existing website (nothing else is changed):
+   1. ZONES: the three DHT22 zones (misting / non-misting / base point)
+      sent by the new ESP32 code now show up in your existing
+      "Environmental Readings by Zone" cards and charts.
+   2. FLOW SENSOR: a live flow card (L/min + OK / WEAK / NO FLOW).
+   3. WATER USE: water per cycle, today, last 7 days, a 7-day bar chart
+      and a table of recent misting cycles (dashboard AND the
+      "How much water does the system use?" section on the intro).
+      If the flow sensor reads 0 for a cycle, the ESTIMATE per cycle from
+      the Supabase table water_settings is used and marked "(est.)".
+   4. A line showing how much cooler the misting zone is.
+
+  HOW TO INSTALL (one line):
+   - Put this file in the SAME folder as your index.html.
+   - In index.html, right after the line   <title>...</title>   add:
+
+        <script src="misting-addon.js"></script>
+
+     It must be in the <head> (before the big script at the bottom),
+     because it needs to start before the page asks for data.
+  =========================================================================
+*/
+(function () {
+  "use strict";
+
+  var CFG = {
+    url: "https://sjwhtdppsvdjiffvvbju.supabase.co/rest/v1/",
+    key: "sb_publishable_A1pqlhoRsez27xDKXsAfhA_0lXQr4Eq",
+    tz: "Asia/Manila",
+    defaultEst: 0.5,          // used only if water_settings cannot be read
+    pollMs: 20000,
+    freshMs: 180000           // a live reading older than this counts as "no recent data"
+  };
+
+  var latest = null, cycles = [], est = CFG.defaultEst, cyclesOk = null, prevMisting = null;
+
+  /* ---------------------------------------------------------------
+     1) Make the new Supabase columns fit the website's zone cards.
+        New ESP32 columns  ->  names the website already reads.
+     --------------------------------------------------------------- */
+  var ALIASES = [
+    ["temp_non_mist_c",  "non_misting_temp"],
+    ["humidity_non_mist","non_misting_humidity"],
+    ["temp_center_c",    "base_temp"],
+    ["humidity_center",  "base_humidity"],
+    ["temp_mist_c",      "misting_temp"],
+    ["humidity_mist",    "misting_humidity"]
+  ];
+  function addAliases(r) {
+    if (!r || typeof r !== "object") return;
+    if (!("misting_temp" in r) && !("non_misting_temp" in r) && !("base_temp" in r)) return;
+    ALIASES.forEach(function (p) { if (!(p[0] in r)) r[p[0]] = r[p[1]]; });
+  }
+
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    return realFetch(input, init).then(function (res) {
+      try {
+        var url = typeof input === "string" ? input : ((input && input.url) || String(input));
+        var method = (init && init.method) || (input && input.method) || "GET";
+        if (res.ok && method === "GET" && url.indexOf("/rest/v1/sensor_live") > -1) {
+          return res.clone().json().then(function (data) {
+            if (!Array.isArray(data)) return res;
+            data.forEach(addAliases);
+            onLive(data[0] || null);
+            var h = new Headers(res.headers);
+            h.delete("content-length"); h.delete("content-encoding");
+            return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: h });
+          }).catch(function () { return res; });
+        }
+      } catch (e) { /* never break the website */ }
+      return res;
+    });
+  };
+
+  /* ---------------------------------------------------------------
+     Small helpers
+     --------------------------------------------------------------- */
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setAll(key, html) { $$('[data-wf="' + key + '"]').forEach(function (e) { e.innerHTML = html; }); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function n(v) { var x = Number(v); return (v === null || v === undefined || v === "" || !isFinite(x)) ? NaN : x; }
+  function f(v, d) { return isFinite(v) ? v.toFixed(d) : "–"; }
+  function dayKey(date) { return date.toLocaleDateString("en-CA", { timeZone: CFG.tz }); }
+  function fmtT(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "–";
+    return d.toLocaleString("en-PH", { timeZone: CFG.tz, month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true });
+  }
+  function isOn(v) { return v === true || String(v).toLowerCase() === "true" || String(v).toUpperCase() === "ON"; }
+
+  /* ---------------------------------------------------------------
+     2) Live row: flow card + zone difference line
+     --------------------------------------------------------------- */
+  function onLive(row) {
+    latest = row;
+    renderLive();
+    var m = !!(row && isOn(row.misting_status));
+    if (prevMisting === true && !m) setTimeout(loadCycles, 4000);   // a cycle just ended: fetch it
+    prevMisting = m;
+  }
+
+  function renderLive() {
+    var row = latest;
+    var age = row ? Date.now() - Date.parse(row.recorded_at) : Infinity;
+    var fresh = isFinite(age) && age < CFG.freshMs;
+
+    var lpm = fresh ? n(row.flow_lpm) : NaN;
+    setAll("lpm", f(lpm, 1));
+
+    var st = fresh && row.flow_status ? String(row.flow_status).toUpperCase() : "";
+    var map = {
+      OK:   ["ok",   "FLOW OK"],
+      WEAK: ["warn", "WEAK FLOW"],
+      NONE: ["bad",  "NO FLOW"],
+      WAIT: ["warn", "STARTING…"],
+      IDLE: ["",     "PUMP IDLE"]
+    };
+    var m = map[st] || ["", !row ? "NO DATA" : (!fresh ? "NO RECENT DATA" : "NO FLOW DATA YET")];
+    $$('[data-wf="flowchip"]').forEach(function (c) { c.className = "chip " + m[0]; c.textContent = m[1]; });
+
+    var total = fresh ? n(row.water_total_l) : NaN;
+    setAll("total", isFinite(total) ? f(total, 2) + " L counted by the flow sensor since the controller last restarted" : "");
+
+    var diff = $("mzDiff");
+    if (diff) {
+      var tm = row ? n(row.misting_temp) : NaN, tn = row ? n(row.non_misting_temp) : NaN;
+      var hm = row ? n(row.misting_humidity) : NaN, hn = row ? n(row.non_misting_humidity) : NaN;
+      if (fresh && isFinite(tm) && isFinite(tn)) {
+        var d = tn - tm, dh = hm - hn, t;
+        if (Math.abs(d) < 0.15) t = "The misting zone and the non-misting zone are about the same temperature right now.";
+        else t = "The misting zone is <b>" + Math.abs(d).toFixed(1) + " °C " + (d > 0 ? "cooler" : "warmer") + "</b> than the non-misting zone";
+        if (Math.abs(d) >= 0.15 && isFinite(dh) && Math.abs(dh) >= 1) t += " and <b>" + Math.abs(dh).toFixed(0) + " % " + (dh > 0 ? "more" : "less") + " humid</b>";
+        if (Math.abs(d) >= 0.15) t += " (latest reading).";
+        diff.innerHTML = "🌬️ " + t; diff.style.display = "";
+      } else diff.style.display = "none";
+    }
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------------------------------------------------------
+     3) Water use (from the misting_cycles table)
+     --------------------------------------------------------------- */
+  function api(path) {
+    return realFetch(CFG.url + path, { headers: { apikey: CFG.key, Accept: "application/json" }, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function loadCycles() {
+    if (document.hidden && cyclesOk !== null) return;
+    api("water_settings?select=est_liters_per_cycle&id=eq.1")
+      .then(function (a) { if (a[0] && isFinite(n(a[0].est_liters_per_cycle))) est = n(a[0].est_liters_per_cycle); })
+      .catch(function () { /* keep the default estimate */ })
+      .then(function () { return api("misting_cycles?select=*&order=ended_at.desc&limit=500"); })
+      .then(function (rows) { cycles = rows || []; cyclesOk = true; renderWater(); })
+      .catch(function () { cyclesOk = false; renderWater(); });
+  }
+  function liters(c) {
+    var m = n(c.water_used_l);
+    return m > 0 ? { l: m, est: false } : { l: est, est: true };
+  }
+  function renderWater() {
+    if (cyclesOk === false) {
+      setAll("note", "Could not load the water-use data right now. Trying again automatically.");
+      return;
+    }
+    var days = {}, i, c, k, w;
+    cycles.forEach(function (c) {
+      var key = dayKey(new Date(c.ended_at || c.created_at)); w = liters(c);
+      var d = days[key] || (days[key] = { l: 0, n: 0, est: false });
+      d.l += w.l; d.n++; if (w.est) d.est = true;
+    });
+    var today = dayKey(new Date()), td = days[today] || { l: 0, n: 0, est: false };
+
+    var week = [], wl = 0, wn = 0, west = false;
+    for (i = 6; i >= 0; i--) {
+      var dt = new Date(Date.now() - i * 864e5), key = dayKey(dt), d = days[key] || { l: 0, n: 0, est: false };
+      week.push({ label: dt.toLocaleDateString("en-PH", { timeZone: CFG.tz, month: "short", day: "numeric" }), d: d });
+      wl += d.l; wn += d.n; if (d.est) west = true;
+    }
+
+    var last = cycles.slice(0, 20), al = 0, aest = false;
+    last.forEach(function (c) { var q = liters(c); al += q.l; if (q.est) aest = true; });
+    var avg = last.length ? al / last.length : est;
+
+    setAll("avg", f(avg, 2));
+    setAll("avgsub", last.length ? ("average of the last " + last.length + " cycle" + (last.length > 1 ? "s" : "") + (aest ? " (est.)" : "")) : "estimate · no cycles recorded yet");
+    setAll("today", f(td.l, 2) + (td.est ? "" : ""));
+    setAll("todaysub", td.n + " cycle" + (td.n === 1 ? "" : "s") + " today" + (td.est ? " (est.)" : ""));
+    setAll("week", f(wl, 1));
+    setAll("weeksub", wn + " cycle" + (wn === 1 ? "" : "s") + " in 7 days" + (west ? " (est.)" : ""));
+
+    var max = 0; week.forEach(function (x) { if (x.d.l > max) max = x.d.l; });
+    setAll("bars", week.map(function (x) {
+      var h = max > 0 ? Math.max(2, Math.round(x.d.l / max * 100)) : 2;
+      return '<div class="c"><span class="v">' + (x.d.l > 0 ? f(x.d.l, 1) : "") + '</span><div class="b' + (x.d.est ? " est" : "") + '" style="height:' + h + 'px" title="' + esc(x.label) + ': ' + f(x.d.l, 2) + ' L"></div><span>' + esc(x.label) + '</span></div>';
+    }).join(""));
+
+    var anyEst = cycles.some(function (c) { return liters(c).est; });
+    setAll("note",
+      "Each misting cycle runs 30 seconds. " +
+      (anyEst || !cycles.length
+        ? "Where the flow sensor reads 0, the estimate of <b>" + f(est, 2) + " L per cycle</b> is used and marked (est.). This switches to real measurements once the prototype's flow sensor is calibrated."
+        : "All values are measured by the flow sensor."));
+
+    var t = $("wfTable");
+    if (t) {
+      if (!cycles.length) { t.innerHTML = ""; setAll("tblnote", "No misting cycles recorded yet. They appear here after each completed 30-second cycle."); }
+      else {
+        var worst = { OK: "OK", WEAK: "Weak flow", NONE: "No flow" };
+        t.innerHTML = "<thead><tr><th>Ended</th><th>Mode</th><th>Seconds</th><th>Water (L)</th><th>Avg flow (L/min)</th><th>Flow</th><th>Stopped by</th></tr></thead><tbody>" +
+          cycles.slice(0, 8).map(function (c) {
+            var q = liters(c);
+            return "<tr><td>" + esc(fmtT(c.ended_at || c.created_at)) + "</td><td>" + esc(c.mode || "–") + "</td><td>" + esc(c.duration_s == null ? "–" : c.duration_s) +
+              "</td><td>" + f(q.l, 2) + (q.est ? " (est.)" : "") + "</td><td>" + f(n(c.avg_flow_lpm), 2) + "</td><td>" + esc(worst[c.worst_flow] || c.worst_flow || "–") +
+              "</td><td>" + (c.stopped_by_user ? "Red button" : "Timer") + "</td></tr>";
+          }).join("") + "</tbody>";
+        setAll("tblnote", "Showing the " + Math.min(8, cycles.length) + " most recent of " + cycles.length + " recorded cycles.");
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     Build the new blocks once the page exists
+     --------------------------------------------------------------- */
+  var CSS =
+    ".wfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:10px 0 0}" +
+    ".wfgrid .reading .val{font-size:2.1rem}" +
+    ".chip.bad{background:var(--bad-bg);color:var(--bad)}" +
+    ".wfbars{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:12px}" +
+    ".wfbars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.74rem;color:var(--muted);gap:3px}" +
+    ".wfbars .v{color:#fff;font-weight:700;font-size:.78rem}" +
+    ".wfbars .b{width:100%;max-width:46px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#6bb8ee,#2f86cc)}" +
+    ".wfbars .b.est{background:repeating-linear-gradient(-45deg,#6bb8ee 0 6px,#3f86c4 6px 12px)}" +
+    "#mzDiff{margin:0 0 14px;color:#d9dde1}" +
+    "#wfDash{margin:6px 0 18px}#wfIntro{margin-top:30px;text-align:left}" +
+    "#wfIntro .eyebrow{text-align:center}";
+
+  var DASH =
+    '<h3 class="zh">Flow Sensor &amp; Water Use</h3>' +
+    '<p class="vintro" style="margin-bottom:6px" data-wf="total"></p>' +
+    '<div class="wfgrid">' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">💧</span>Flow right now</div><div class="val"><span data-wf="lpm">–</span><small>L/min</small></div><div class="sub"><span class="chip" data-wf="flowchip">NO DATA</span></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">🚰</span>Water per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">📅</span>Water used today</div><div class="val"><span data-wf="today">–</span><small>L</small></div><div class="sub" data-wf="todaysub"></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">🗓️</span>Last 7 days</div><div class="val"><span data-wf="week">–</span><small>L</small></div><div class="sub" data-wf="weeksub"></div></div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:14px"><h3>Recent misting cycles</h3><div class="body" style="padding-bottom:6px"><div class="tablewrap" style="max-height:320px"><table id="wfTable"></table></div><div class="note" style="padding:8px 0 0" data-wf="tblnote"></div></div></div>' +
+    '<p class="hnote" data-wf="note"></p>';
+
+  var INTRO =
+    '<div class="eyebrow">Real water-use data</div>' +
+    '<div class="wfgrid">' +
+      '<div class="card reading"><div class="lab">Water used today</div><div class="val"><span data-wf="today">–</span><small>L</small></div><div class="sub" data-wf="todaysub"></div></div>' +
+      '<div class="card reading"><div class="lab">Water per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
+      '<div class="card reading"><div class="lab">Last 7 days</div><div class="val"><span data-wf="week">–</span><small>L</small></div><div class="sub" data-wf="weeksub"></div></div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:14px"><div class="body"><b>Water used per day (last 7 days)</b><div class="wfbars" data-wf="bars"></div></div></div>' +
+    '<p class="hnote" data-wf="note" style="text-align:center"></p>';
+
+  function build() {
+    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+
+    var zones = document.querySelector("#view-home .zones");
+    if (zones) {
+      var p = document.createElement("p"); p.id = "mzDiff"; p.style.display = "none";
+      zones.insertAdjacentElement("afterend", p);
+    }
+    var grid2 = document.querySelector("#view-home .grid2");
+    if (grid2) {
+      var d = document.createElement("div"); d.id = "wfDash"; d.innerHTML = DASH;
+      grid2.insertAdjacentElement("beforebegin", d);
+    }
+    var wrap = document.querySelector("#sec-water .wrap");
+    if (wrap) {
+      var i = document.createElement("div"); i.id = "wfIntro"; i.innerHTML = INTRO;
+      wrap.appendChild(i);
+    }
+    renderLive(); renderWater();
+    loadCycles();
+    setInterval(loadCycles, CFG.pollMs);
+    setInterval(renderLive, 5000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
 <meta name="description" content="A PUP ITECH thesis project: a roof-mounted misting system for an outdoor campus waiting shed, with a live public dashboard that shows the weather at the shed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
