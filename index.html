@@ -5,30 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PUP ITECH Automated Roof-Mounted Misting System</title>
 <script>
-  /*
-  =========================================================================
-  PUP ITECH MISTING SYSTEM - WEBSITE ADD-ON  (misting-addon.js)
-
-  What it adds to your existing website (nothing else is changed):
-   1. ZONES: the three DHT22 zones (misting / non-misting / base point)
-      sent by the new ESP32 code now show up in your existing
-      "Environmental Readings by Zone" cards and charts.
-   2. FLOW SENSOR: a live flow card (L/min + OK / WEAK / NO FLOW).
-   3. WATER USE: water per cycle, today, last 7 days, a 7-day bar chart
-      and a table of recent misting cycles (dashboard AND the
-      "How much water does the system use?" section on the intro).
-      If the flow sensor reads 0 for a cycle, the ESTIMATE per cycle from
-      the Supabase table water_settings is used and marked "(est.)".
-   4. A line showing how much cooler the misting zone is.
-
-  HOW TO INSTALL (one line):
-   - Put this file in the SAME folder as your index.html.
-   - In index.html, right after the line   <title>...</title>   add:
-
-        <script src="misting-addon.js"></script>
-
-     It must be in the <head> (before the big script at the bottom),
-     because it needs to start before the page asks for data.
   =========================================================================
 */
 (function () {
