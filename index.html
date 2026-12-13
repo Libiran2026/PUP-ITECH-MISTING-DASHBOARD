@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PUP ITECH Automated Roof-Mounted Misting System</title>
 <script>
-  =========================================================================
+/* =========================================================================
 */
 (function () {
   "use strict";
@@ -183,14 +183,14 @@
 
     var anyEst = cycles.some(function (c) { return liters(c).est; });
     setAll("note",
-      "Each misting cycle runs 30 seconds. " +
+      "Each misting cycle runs 60 seconds. " +
       (anyEst || !cycles.length
         ? "Where the flow sensor reads 0, the estimate of <b>" + f(est, 2) + " L per cycle</b> is used and marked (est.). This switches to real measurements once the prototype's flow sensor is calibrated."
         : "All values are measured by the flow sensor."));
 
     var t = $("wfTable");
     if (t) {
-      if (!cycles.length) { t.innerHTML = ""; setAll("tblnote", "No misting cycles recorded yet. They appear here after each completed 30-second cycle."); }
+      if (!cycles.length) { t.innerHTML = ""; setAll("tblnote", "No misting cycles recorded yet. They appear here after each completed 60-second cycle."); }
       else {
         var worst = { OK: "OK", WEAK: "Weak flow", NONE: "No flow" };
         t.innerHTML = "<thead><tr><th>Ended</th><th>Mode</th><th>Seconds</th><th>Water (L)</th><th>Avg flow (L/min)</th><th>Flow</th><th>Stopped by</th></tr></thead><tbody>" +
@@ -1600,7 +1600,7 @@ html:not(.in-dash) #sfPop{display:none}
   <div class="dgbox mo-modal warn">
     <div class="mo-mh" id="mct">⚠ MANUAL MISTING COMMAND</div>
     <p>This will send a remote command to the physical ESP32 misting system.</p>
-    <p>The misting cycle will run for approximately 30 seconds.</p>
+    <p>The misting cycle will run for approximately 60 seconds.</p>
     <p><b>Make sure the surrounding area is safe before continuing.</b></p>
     <div class="dgbtns"><button class="btn sm ghost" id="mcno" type="button">CANCEL</button><button class="btn sm" id="mcok" type="button">CONFIRM &amp; SEND COMMAND</button></div>
   </div>
@@ -1631,7 +1631,7 @@ html:not(.in-dash) #sfPop{display:none}
           <button class="btn sm ghost" id="mo-dismiss" type="button" hidden>DISMISS &amp; RE-LOCK</button>
         </div>
         <div class="mo-guard"><button class="mo-go" id="mo-go" type="button" disabled>ACTIVATE MANUAL MISTING</button></div>
-        <p class="mo-note" id="mo-note">Runs the physical misting system for 30 seconds.</p>
+        <p class="mo-note" id="mo-note">Runs the physical misting system for 60 seconds.</p>
         <p class="mo-sub" id="mo-sub" hidden></p>
       </div>
     </section>
@@ -1700,6 +1700,7 @@ html:not(.in-dash) #sfPop{display:none}
       <h1 class="rv" style="--d:.1s">WELCOME, PUP STUDENT</h1>
       <h2 class="rv" style="--d:.2s">Ever wondered how technology can make an outdoor campus space more comfortable?</h2>
       <p class="lead rv" style="--d:.3s">See how a mist system on the roof cools a campus waiting shed all by itself.</p>
+      <p class="lead rv" style="--d:.35s">Water used today: <b><span data-wf="today">–</span> L</b> · measured by the flow sensor</p>
       <p class="pname rv" style="--d:.4s"><b>Design and Development of a Roof-Mounted Misting System to Provide Thermal Comfort in Outdoor Campus Spaces</b><br>Polytechnic University of the Philippines – Institute of Technology</p>
     </div>
     <div class="rv" style="--d:.25s">
@@ -2042,7 +2043,7 @@ html:not(.in-dash) #sfPop{display:none}
           <div class="logic" id="simOut" aria-live="polite"></div>
           <div class="pcyc">
             <svg class="pcyc-svg" viewBox="0 0 120 120" aria-hidden="true"><circle class="pc-rest" cx="60" cy="60" r="46"/><circle class="pc-on" cx="60" cy="60" r="46"/><g class="pc-hand"><line x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="15" r="5"/></g><circle cx="60" cy="60" r="5" fill="#fff"/><text class="pc-t pc-ton" x="60" y="86" text-anchor="middle">PUMP ON</text><text class="pc-t pc-trest" x="60" y="86" text-anchor="middle">RESTING</text></svg>
-            <div class="pcyc-txt"><b>How the pump runs</b><span class="on">● 30 seconds ON</span><span class="rest">● 3 minutes rest</span><small>Shown sped up. The real cycle repeats the same way, again and again.</small></div>
+            <div class="pcyc-txt"><b>How the pump runs</b><span class="on">● 60 seconds ON</span><span class="rest">● 3 minutes rest</span><small>Shown sped up. The real cycle repeats the same way, again and again.</small></div>
           </div>
         </div>
       </div>
@@ -2229,7 +2230,7 @@ The formula is adjusted for very dry or very humid air. Below 80 °F the heat in
           <div class="thr card"><span class="t">Temperature</span><span class="v">≥ 31 °C</span></div>
           <div class="thr card"><span class="t">Humidity</span><span class="v">&lt; 70%</span></div>
           <div class="thr card"><span class="t">Wind speed</span><span class="v">0–4 m/s</span></div>
-          <div class="thr card"><span class="t">Pump</span><span class="v">30 seconds ON</span></div>
+          <div class="thr card"><span class="t">Pump</span><span class="v">60 seconds ON</span></div>
           <div class="thr card"><span class="t">Rest between sprays</span><span class="v">3 minutes</span></div>
         </div>
       </div>
@@ -3299,7 +3300,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(moEscape()) re
    Path: WEBSITE -> Supabase (rpc/request_manual_mist) -> ESP32 (consume_manual_mist) -> pump.
    "MISTING ACTIVE" is shown ONLY when the ESP32's own misting_status says true. */
 const MO={state:"locked",pw:null,verified:false,lastAct:0,sentAt:0,startedAt:0,doneAt:0,fail:null,note:"",tick:null,fastAt:0,busy:false,bad:0,lockUntil:0};
-const MO_RUN_S=30, MO_CONFIRM_MS=25000, MO_IDLE_MS=60000, MO_DONE_MS=6000;
+const MO_RUN_S=60, MO_CONFIRM_MS=25000, MO_IDLE_MS=60000, MO_DONE_MS=6000;
 const moEl=id=>document.getElementById(id);
 function moLive(){
 const r=liveRows[0], age=r?(Date.now()+(srvOff||0)-new Date(r.recorded_at).getTime())/1000:Infinity, online=isFreshRow(r);
@@ -3368,7 +3369,7 @@ function moRender(){
   moEl("mo-unlock").hidden=S!=="locked";
   moEl("mo-relock").hidden=!(S==="unlocked"||S==="confirming");
   moEl("mo-dismiss").hidden=S!=="failed";
-  let note="Runs the physical misting system for 30 seconds.";
+  let note="Runs the physical misting system for 60 seconds.";
   if(S==="unlocked"||S==="confirming"){
     if(!L.online) note="⚠ DEVICE OFFLINE — activation blocked.";
     else if(L.misting) note="Pump is already running — activation blocked.";
@@ -3973,7 +3974,7 @@ const fresh = isFreshRow(row);
   if(!row || !fresh){
     mc.className="card reading mist nodata"; md.className="dot"; mtxt = row?"UNKNOWN":"NO DATA"; ms.textContent=row?"No recent data":"";
   } else if(e.pumpOn){
-    mc.className="card reading mist on"; md.className="dot on"; mtxt="ACTIVE"; ms.textContent="Pump is running (30 seconds)";
+    mc.className="card reading mist on"; md.className="dot on"; mtxt="ACTIVE"; ms.textContent="Pump is running (60 seconds)";
   } else {
     mc.className="card reading mist off"; md.className="dot off"; mtxt="OFF";
     ms.textContent = e.all ? "Weather is right · pump is resting" : "Weather is not right yet";
@@ -4157,7 +4158,7 @@ function sim(){
   const g=$("#dgGate"), gw=g.classList.contains("ok"); g.className="dg-gate "+(all?"ok":"no")+(all&&!gw?" pop":""); g.querySelector("b").textContent=all?"ALL THREE ARE TRUE":"NOT ALL THREE ARE TRUE";
   const pm=$("#dgPump"), pw=pm.classList.contains("on"); pm.className="dg-pump "+(all?"on":"off")+(all&&!pw?" pop":"");
   pm.querySelector("b").textContent=all?"PUMP ON":"PUMP OFF";
-  pm.querySelector("small").textContent=all?"The pump would run for 30 seconds, then rest for 3 minutes.":"The pump stays off until all three are true.";
+  pm.querySelector("small").textContent=all?"The pump would run for 60 seconds, then rest for 3 minutes.":"The pump stays off until all three are true.";
 }
 ["sT","sH","sW"].forEach(id=>$("#"+id).addEventListener("input",sim));
 sim();
@@ -4401,5 +4402,6 @@ document.querySelectorAll(".evq button").forEach(b=>b.addEventListener("click",(
 seed(); info(); if(rm) frame(0); else requestAnimationFrame(loop);
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"edd0c47c6a254954a191049eb4eb9b16","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
