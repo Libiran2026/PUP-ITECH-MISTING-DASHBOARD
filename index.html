@@ -164,9 +164,22 @@
       wl += d.l; wn += d.n; if (d.est) west = true;
     }
 
-    var last = cycles.slice(0, 20), al = 0, aest = false;
+    var last = cycles.slice(0, 10), al = 0, aest = false;
     last.forEach(function (c) { var q = liters(c); al += q.l; if (q.est) aest = true; });
     var avg = last.length ? al / last.length : est;
+
+    var lc = cycles.length ? liters(cycles[0]) : null;
+    setAll("lastl", lc ? f(lc.l, 2) : f(est, 2));
+    setAll("lastsub", cycles.length
+      ? ("cycle ended " + fmtT(cycles[0].ended_at || cycles[0].created_at) + (lc.est ? " (est.)" : "") + " · resets at the next cycle")
+      : ("no cycle recorded yet · shows the " + f(est, 2) + " L estimate"));
+
+    var allL = 0, allEst = false;
+    cycles.forEach(function (c) { var q = liters(c); allL += q.l; if (q.est) allEst = true; });
+    setAll("all", f(allL, 2));
+    setAll("allsub", cycles.length
+      ? ("in all " + cycles.length + " recorded cycle" + (cycles.length === 1 ? "" : "s") + (allEst ? " (est.)" : ""))
+      : "no cycles recorded yet");
 
     setAll("avg", f(avg, 2));
     setAll("avgsub", last.length ? ("average of the last " + last.length + " cycle" + (last.length > 1 ? "s" : "") + (aest ? " (est.)" : "")) : "estimate · no cycles recorded yet");
@@ -181,11 +194,23 @@
       return '<div class="c"><span class="v">' + (x.d.l > 0 ? f(x.d.l, 1) : "") + '</span><div class="b' + (x.d.est ? " est" : "") + '" style="height:' + h + 'px" title="' + esc(x.label) + ': ' + f(x.d.l, 2) + ' L"></div><span>' + esc(x.label) + '</span></div>';
     }).join(""));
 
+    var dt2 = $("wfDays");
+    if (dt2) {
+      dt2.innerHTML = "<thead><tr><th>Day</th><th>Cycles</th><th>Water used (L)</th><th>Average per cycle (L)</th></tr></thead><tbody>" +
+        week.slice().reverse().map(function (x) {
+          var av = x.d.n ? x.d.l / x.d.n : NaN;
+          return "<tr><td>" + esc(x.label) + "</td><td>" + x.d.n + "</td><td>" + f(x.d.l, 2) + (x.d.est ? " (est.)" : "") + "</td><td>" + f(av, 2) + "</td></tr>";
+        }).join("") +
+        "<tr><td><b>Last 7 days</b></td><td>" + wn + "</td><td><b>" + f(wl, 2) + "</b>" + (west ? " (est.)" : "") + "</td><td>" + f(wn ? wl / wn : NaN, 2) + "</td></tr></tbody>";
+    }
+
     var anyEst = cycles.some(function (c) { return liters(c).est; });
     setAll("note",
-      "Each misting cycle runs 60 seconds. " +
+      "Each misting cycle runs 60 seconds. A cycle's water use is the flow sensor's reading for that cycle (water_used_l in the misting_cycles table); the pump is not running now, so the figure stays until the next cycle. " +
+      "<b>Last cycle</b> shows only the newest cycle. <b>Average per cycle</b> uses the last 10 cycles. <b>Total water used</b> adds all recorded cycles. " +
+      "A day starts and ends at midnight in Philippine time. " +
       (anyEst || !cycles.length
-        ? "Where the flow sensor reads 0, the estimate of <b>" + f(est, 2) + " L per cycle</b> is used and marked (est.). This switches to real measurements once the prototype's flow sensor is calibrated."
+        ? "Where the flow sensor reads 0, the estimate of <b>" + f(est, 2) + " L per cycle</b> is used and marked (est.)."
         : "All values are measured by the flow sensor."));
 
     var t = $("wfTable");
@@ -226,8 +251,10 @@
     '<p class="vintro" style="margin-bottom:6px" data-wf="total"></p>' +
     '<div class="wfgrid">' +
       '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">💧</span>Flow right now</div><div class="val"><span data-wf="lpm">–</span><small>L/min</small></div><div class="sub"><span class="chip" data-wf="flowchip">NO DATA</span></div></div>' +
-      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">🚰</span>Water per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">🚰</span>Last cycle</div><div class="val"><span data-wf="lastl">–</span><small>L</small></div><div class="sub" data-wf="lastsub"></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">📊</span>Average per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
       '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">📅</span>Water used today</div><div class="val"><span data-wf="today">–</span><small>L</small></div><div class="sub" data-wf="todaysub"></div></div>' +
+      '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">Σ</span>Total water used</div><div class="val"><span data-wf="all">–</span><small>L</small></div><div class="sub" data-wf="allsub"></div></div>' +
       '<div class="card reading"><div class="lab"><span class="lico" aria-hidden="true">🗓️</span>Last 7 days</div><div class="val"><span data-wf="week">–</span><small>L</small></div><div class="sub" data-wf="weeksub"></div></div>' +
     '</div>' +
     '<div class="card" style="margin-top:14px"><h3>Recent misting cycles</h3><div class="body" style="padding-bottom:6px"><div class="tablewrap" style="max-height:320px"><table id="wfTable"></table></div><div class="note" style="padding:8px 0 0" data-wf="tblnote"></div></div></div>' +
@@ -236,11 +263,14 @@
   var INTRO =
     '<div class="eyebrow">Real water-use data</div>' +
     '<div class="wfgrid">' +
+      '<div class="card reading"><div class="lab">Last cycle</div><div class="val"><span data-wf="lastl">–</span><small>L</small></div><div class="sub" data-wf="lastsub"></div></div>' +
+      '<div class="card reading"><div class="lab">Average per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
       '<div class="card reading"><div class="lab">Water used today</div><div class="val"><span data-wf="today">–</span><small>L</small></div><div class="sub" data-wf="todaysub"></div></div>' +
-      '<div class="card reading"><div class="lab">Water per cycle</div><div class="val"><span data-wf="avg">–</span><small>L</small></div><div class="sub" data-wf="avgsub"></div></div>' +
+      '<div class="card reading"><div class="lab">Total water used</div><div class="val"><span data-wf="all">–</span><small>L</small></div><div class="sub" data-wf="allsub"></div></div>' +
       '<div class="card reading"><div class="lab">Last 7 days</div><div class="val"><span data-wf="week">–</span><small>L</small></div><div class="sub" data-wf="weeksub"></div></div>' +
     '</div>' +
     '<div class="card" style="margin-top:14px"><div class="body"><b>Water used per day (last 7 days)</b><div class="wfbars" data-wf="bars"></div></div></div>' +
+    '<div class="card" style="margin-top:14px"><h3>Water use per day</h3><div class="body"><div class="tablewrap" style="max-height:320px"><table id="wfDays"></table></div></div></div>' +
     '<p class="hnote" data-wf="note" style="text-align:center"></p>';
 
   function build() {
