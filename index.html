@@ -36,7 +36,12 @@
   function addAliases(r) {
     if (!r || typeof r !== "object") return;
     if (!("misting_temp" in r) && !("non_misting_temp" in r) && !("base_temp" in r)) return;
-    ALIASES.forEach(function (p) { if (!(p[0] in r)) r[p[0]] = r[p[1]]; });
+    ALIASES.forEach(function (p) {
+      // an empty or null column must still take the other name's value
+      var v = r[p[0]];
+      var ok = (p[0] in r) && v !== null && v !== "" && isFinite(Number(v));
+      if (!ok) r[p[0]] = r[p[1]];
+    });
   }
 
   var realFetch = window.fetch.bind(window);
@@ -3962,9 +3967,12 @@ function isFreshRow(row) {
 
 const ZK=[["temp_non_mist_c","humidity_non_mist"],["temp_center_c","humidity_center"],["temp_mist_c","humidity_mist"]], zc={};
 function zoneUpdate(row,fresh){
-  const has=!!row && ZK.every(k=>(k[0] in row)&&(k[1] in row));
-  ZK.forEach((k,i)=>{ const ok=has&&fresh; $('[data-z="t'+(i+1)+'"]').textContent=fmt(ok?num(row[k[0]]):NaN,1); $('[data-z="h'+(i+1)+'"]').textContent=fmt(ok?num(row[k[1]]):NaN,0); });
-  $("#zNote").textContent = !row ? "Waiting for data…" : !has ? "Per-sensor readings (S1, S2, S3) are not being sent to the database yet. They will appear here once the ESP32 and Supabase are updated." : !fresh ? "No recent data, so the zone readings are hidden until new data arrives." : "Three DHT22 sensors in three different places. The average above combines the valid sensor readings.";
+  // each zone is shown on its own, so one missing sensor cannot hide the others
+  const zoneHas = ZK.map(k=>!!row && isFinite(num(row[k[0]])) && isFinite(num(row[k[1]])));
+  const has = zoneHas.some(Boolean);
+  const all = zoneHas.every(Boolean);
+  ZK.forEach((k,i)=>{ const ok=zoneHas[i]&&fresh; $('[data-z="t'+(i+1)+'"]').textContent=fmt(ok?num(row[k[0]]):NaN,1); $('[data-z="h'+(i+1)+'"]').textContent=fmt(ok?num(row[k[1]]):NaN,0); });
+  $("#zNote").textContent = !row ? "Waiting for data…" : !has ? "Per-sensor readings (S1, S2, S3) are not being sent to the database yet. They will appear here once the ESP32 and Supabase are updated." : !fresh ? "No recent data, so the zone readings are hidden until new data arrives." : !all ? "Some zone readings are missing right now. Each card shows only the zone that sends data." : "Three DHT22 sensors in three different places. The average above combines the valid sensor readings.";
   $("#zCh").style.display = has ? "" : "none";
   if(!has || typeof Chart==="undefined") return;
   if(!zc.t){
@@ -4032,6 +4040,12 @@ async function poll(){
   try{
     const t0=performance.now();
     liveRows = await query("sensor_live",{select:"*", order:"recorded_at.desc", limit:LIVE_POINTS});
+    if(!liveRows.length){
+      // The history table is empty (the roll-up deletes its rows).
+      // Use the fast one-row table the ESP32 overwrites every 500 ms.
+      const fast = await query("sensor_live_now",{select:"*", order:"updated_at.desc", limit:1});
+      if(fast.length){ const r=fast[0]; if(!r.recorded_at) r.recorded_at=r.updated_at; liveRows=[r]; }
+    }
     devLat.push(performance.now()-t0); if(devLat.length>12) devLat.shift();
 if(liveRows[0]){
   const k=liveRows[0].id!==undefined?liveRows[0].id:liveRows[0].recorded_at;
@@ -4432,6 +4446,5 @@ document.querySelectorAll(".evq button").forEach(b=>b.addEventListener("click",(
 seed(); info(); if(rm) frame(0); else requestAnimationFrame(loop);
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"edd0c47c6a254954a191049eb4eb9b16","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
